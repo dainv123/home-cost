@@ -1,4 +1,4 @@
-# Ước tính sửa nhà
+# home-cost
 
 Checklist và khoảng chi phí sửa **căn đang xem** tại Hà Nội hoặc TP.HCM, **trước đặt cọc**.
 
