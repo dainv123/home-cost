@@ -1,11 +1,11 @@
 import { DISTRICTS } from "../data/catalog";
+import { BrandMark } from "../components/BrandMark";
 import { EstimateRange } from "../components/EstimateRange";
 import { FlagNotice } from "../components/FlagNotice";
-import { Hairline } from "../components/Hairline";
 import { InkButton } from "../components/InkButton";
-import { Masthead } from "../components/Masthead";
 import { PageFooter } from "../components/PageFooter";
 import { PageFrame } from "../components/PageFrame";
+import { SectionRail } from "../components/SectionRail";
 import { SourceCite } from "../components/SourceCite";
 import { t } from "../copy/vi";
 import type { EstimateResult } from "../engine/estimate";
@@ -36,18 +36,19 @@ export function ResultPage({
 
   return (
     <PageFrame>
-      <div className="row-between">
-        <Masthead />
+      <div className="topbar">
+        <BrandMark size="compact" />
         <InkButton type="button" variant="ghost" onClick={onEdit}>
           {t("result.edit")}
         </InkButton>
       </div>
-      <Hairline double />
+      <SectionRail />
       <main id="main">
         <p className="group-h">{t("result.label")}</p>
         <EstimateRange p25={result.p25Vnd} p75={result.p75Vnd} />
         <p className="muted">
-          {typeLabel} {answers.areaM2} {t("meta.area.suffix")}, {district}, {cityLabel} · {answers.wcCount} WC
+          {typeLabel} {answers.areaM2} {t("meta.area.suffix")}, {district}, {cityLabel} ·{" "}
+          {answers.wcCount} WC
           {answers.yearBuilt ? ` · ${answers.yearBuilt}` : ""}
         </p>
         <SourceCite href={result.citationUrl} />
@@ -63,14 +64,17 @@ export function ResultPage({
         <InkButton type="button" variant="secondary" onClick={onCopy}>
           {t("share.copy")}
         </InkButton>
-        {copied ? (
-          <p aria-live="polite">{t("share.copied")}</p>
-        ) : null}
+        {copied ? <p aria-live="polite">{t("share.copied")}</p> : null}
         {fallbackUrl ? (
           <div className="field">
             <label htmlFor="share-url">{t("share.urlLabel")}</label>
             <p className="field-error">{t("share.copyFail")}</p>
-            <input id="share-url" readOnly value={fallbackUrl} onFocus={(e) => e.target.select()} />
+            <input
+              id="share-url"
+              readOnly
+              value={fallbackUrl}
+              onFocus={(e) => e.target.select()}
+            />
           </div>
         ) : null}
       </main>

@@ -1,10 +1,10 @@
 import { DISTRICTS, GROUP_ORDER, ITEMS, type HouseType, type ItemId, type Severity } from "../data/catalog";
+import { BrandMark } from "../components/BrandMark";
 import { ChoiceRow } from "../components/ChoiceRow";
 import { CompleterBar } from "../components/CompleterBar";
 import { Field, TextField } from "../components/Field";
-import { Hairline } from "../components/Hairline";
-import { Masthead } from "../components/Masthead";
 import { PageFrame } from "../components/PageFrame";
+import { SectionRail } from "../components/SectionRail";
 import { SeverityRow } from "../components/SeverityRow";
 import { t, type CopyKey } from "../copy/vi";
 import {
@@ -50,13 +50,13 @@ export function ChecklistPage({
 
   return (
     <PageFrame>
-      <div className="row-between">
-        <Masthead />
+      <div className="topbar">
+        <BrandMark size="compact" />
         <button type="button" className="ink-btn ghost" onClick={onBack}>
           {t("checklist.back")}
         </button>
       </div>
-      <Hairline double />
+      <SectionRail />
       <main id="main">
         <h1 className="title">{t("checklist.title")}</h1>
         {attempted && !isCompleter(answers) ? (
@@ -76,10 +76,16 @@ export function ChecklistPage({
           ]}
           onChange={(v) => onChange({ ...answers, houseType: v as HouseType })}
         />
-        {attempted && errors.houseType ? <p className="field-error">{t("meta.required", { field: t("meta.houseType") })}</p> : null}
+        {attempted && errors.houseType ? (
+          <p className="field-error">{t("meta.required", { field: t("meta.houseType") })}</p>
+        ) : null}
 
         <div className="meta-grid">
-          <Field label={t("meta.city")} htmlFor="city" error={attempted && errors.city ? t("meta.required", { field: t("meta.city") }) : undefined}>
+          <Field
+            label={t("meta.city")}
+            htmlFor="city"
+            error={attempted && errors.city ? t("meta.required", { field: t("meta.city") }) : undefined}
+          >
             <select
               id="city"
               value={answers.city}
@@ -93,7 +99,11 @@ export function ChecklistPage({
           <Field
             label={t("meta.district")}
             htmlFor="district"
-            error={attempted && errors.districtId ? t("meta.required", { field: t("meta.district") }) : undefined}
+            error={
+              attempted && errors.districtId
+                ? t("meta.required", { field: t("meta.district") })
+                : undefined
+            }
           >
             <select
               id="district"
