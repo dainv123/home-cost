@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { ScreenStage } from "./components/ScreenStage";
 import { estimate } from "./engine/estimate";
 import {
   emptyAnswers,
@@ -42,6 +43,10 @@ export function App() {
     window.history.replaceState({}, "", window.location.pathname);
   }, []);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [screen]);
+
   const result = useMemo(() => {
     if (!isCompleter(answers)) return null;
     return estimate(answers);
@@ -59,55 +64,58 @@ export function App() {
     setAnswers(merged);
   }
 
-  return screen === "landing" ? (
-    <LandingPage
-      brokenLink={brokenLink}
-      onStart={() => {
-        setBrokenLink(false);
-        setScreen("checklist");
-      }}
-    />
-  ) : screen === "checklist" ? (
-    <ChecklistPage
-      answers={answers}
-      attempted={attempted}
-      onBack={() => setScreen("landing")}
-      onChange={handleChange}
-      onSubmit={() => {
-        setAttempted(true);
-        if (isCompleter(answers)) {
-          setCopied(false);
-          setFallbackUrl(null);
-          setScreen("result");
-        }
-      }}
-    />
-  ) : result ? (
-    <ResultPage
-      answers={answers}
-      result={result}
-      copied={copied}
-      fallbackUrl={fallbackUrl}
-      onEdit={() => {
-        setAttempted(false);
-        setScreen("checklist");
-      }}
-      onCopy={async () => {
-        const url = shareUrl(window.location.origin, window.location.pathname, answers);
-        if (!url) return;
-        try {
-          await navigator.clipboard.writeText(url);
-          setCopied(true);
-          setFallbackUrl(null);
-        } catch {
-          setCopied(false);
-          setFallbackUrl(url);
-        }
-      }}
-    />
-  ) : (
-    <LandingPage brokenLink={false} onStart={() => setScreen("checklist")} />
-  );
+  const body =
+    screen === "landing" ? (
+      <LandingPage
+        brokenLink={brokenLink}
+        onStart={() => {
+          setBrokenLink(false);
+          setScreen("checklist");
+        }}
+      />
+    ) : screen === "checklist" ? (
+      <ChecklistPage
+        answers={answers}
+        attempted={attempted}
+        onBack={() => setScreen("landing")}
+        onChange={handleChange}
+        onSubmit={() => {
+          setAttempted(true);
+          if (isCompleter(answers)) {
+            setCopied(false);
+            setFallbackUrl(null);
+            setScreen("result");
+          }
+        }}
+      />
+    ) : result ? (
+      <ResultPage
+        answers={answers}
+        result={result}
+        copied={copied}
+        fallbackUrl={fallbackUrl}
+        onEdit={() => {
+          setAttempted(false);
+          setScreen("checklist");
+        }}
+        onCopy={async () => {
+          const url = shareUrl(window.location.origin, window.location.pathname, answers);
+          if (!url) return;
+          try {
+            await navigator.clipboard.writeText(url);
+            setCopied(true);
+            setFallbackUrl(null);
+          } catch {
+            setCopied(false);
+            setFallbackUrl(url);
+          }
+        }}
+      />
+    ) : (
+      <LandingPage brokenLink={false} onStart={() => setScreen("checklist")} />
+    );
+
+  return <ScreenStage screenKey={screen}>{body}</ScreenStage>;
 }
 
 function pickKept(next: Answers, afterType: Answers): Answers {

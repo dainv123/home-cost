@@ -1,12 +1,11 @@
 import { DISTRICTS } from "../data/catalog";
+import { BrandMark } from "../components/BrandMark";
+import { EstimateExplain } from "../components/EstimateExplain";
 import { EstimateRange } from "../components/EstimateRange";
 import { FlagNotice } from "../components/FlagNotice";
-import { Hairline } from "../components/Hairline";
 import { InkButton } from "../components/InkButton";
-import { Masthead } from "../components/Masthead";
 import { PageFooter } from "../components/PageFooter";
 import { PageFrame } from "../components/PageFrame";
-import { SourceCite } from "../components/SourceCite";
 import { t } from "../copy/vi";
 import type { EstimateResult } from "../engine/estimate";
 import type { Answers } from "../engine/formRules";
@@ -34,46 +33,81 @@ export function ResultPage({
       ? DISTRICTS[answers.city].find((d) => d.id === answers.districtId)?.label
       : "";
 
+  const chips = [
+    typeLabel,
+    answers.areaM2 ? `${answers.areaM2} ${t("meta.area.suffix")}` : null,
+    district,
+    cityLabel,
+    answers.wcCount ? `${answers.wcCount} WC` : null,
+    answers.yearBuilt || null,
+  ].filter(Boolean) as string[];
+
   return (
     <PageFrame>
-      <div className="row-between">
-        <Masthead />
+      <header className="topbar">
+        <BrandMark size="compact" />
         <InkButton type="button" variant="ghost" onClick={onEdit}>
           {t("result.edit")}
         </InkButton>
-      </div>
-      <Hairline double />
-      <main id="main">
-        <p className="group-h">{t("result.label")}</p>
-        <EstimateRange p25={result.p25Vnd} p75={result.p75Vnd} />
-        <p className="muted">
-          {typeLabel} {answers.areaM2} {t("meta.area.suffix")}, {district}, {cityLabel} · {answers.wcCount} WC
-          {answers.yearBuilt ? ` · ${answers.yearBuilt}` : ""}
-        </p>
-        <SourceCite href={result.citationUrl} />
-        {result.flags.structural ? (
-          <FlagNotice title={t("flag.structure.title")} body={t("flag.structure.body")} />
-        ) : null}
-        {result.flags.uncertain ? (
-          <FlagNotice title={t("flag.uncertain.title")} body={t("flag.uncertain.body")} />
-        ) : null}
-        {result.flags.legal ? (
-          <FlagNotice title={t("flag.legal.title")} body={t("flag.legal.body")} />
-        ) : null}
-        <InkButton type="button" variant="secondary" onClick={onCopy}>
-          {t("share.copy")}
-        </InkButton>
-        {copied ? (
-          <p aria-live="polite">{t("share.copied")}</p>
-        ) : null}
-        {fallbackUrl ? (
-          <div className="field">
-            <label htmlFor="share-url">{t("share.urlLabel")}</label>
-            <p className="field-error">{t("share.copyFail")}</p>
-            <input id="share-url" readOnly value={fallbackUrl} onFocus={(e) => e.target.select()} />
+      </header>
+
+      <main id="main" className="result-shell">
+        <p className="meta-chip">II · {t("result.label")}</p>
+
+        <section className="result-hero" aria-labelledby="range-heading">
+          <h1 id="range-heading" className="sr-only">
+            {t("result.label")}
+          </h1>
+          <EstimateRange p25={result.p25Vnd} p75={result.p75Vnd} />
+          <ul className="result-chips" aria-label={t("result.summary")}>
+            {chips.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+          <div className="result-actions">
+            <InkButton type="button" onClick={onCopy}>
+              {t("share.copy")}
+            </InkButton>
+            <InkButton type="button" variant="ghost" onClick={onEdit}>
+              {t("result.edit")}
+            </InkButton>
+            {copied ? (
+              <p className="share-ok" aria-live="polite">
+                {t("share.copied")}
+              </p>
+            ) : null}
           </div>
-        ) : null}
+          {fallbackUrl ? (
+            <div className="field share-fallback">
+              <label htmlFor="share-url">{t("share.urlLabel")}</label>
+              <p className="field-error">{t("share.copyFail")}</p>
+              <input
+                id="share-url"
+                readOnly
+                value={fallbackUrl}
+                onFocus={(e) => e.target.select()}
+              />
+            </div>
+          ) : null}
+        </section>
+
+        {(result.flags.structural || result.flags.uncertain || result.flags.legal) && (
+          <section className="flag-stack" aria-label={t("result.flags")}>
+            {result.flags.structural ? (
+              <FlagNotice title={t("flag.structure.title")} body={t("flag.structure.body")} />
+            ) : null}
+            {result.flags.uncertain ? (
+              <FlagNotice title={t("flag.uncertain.title")} body={t("flag.uncertain.body")} />
+            ) : null}
+            {result.flags.legal ? (
+              <FlagNotice tone="note" title={t("flag.legal.title")} body={t("flag.legal.body")} />
+            ) : null}
+          </section>
+        )}
+
+        <EstimateExplain result={result} answers={answers} />
       </main>
+
       <PageFooter text={t("result.disclaimer")} />
     </PageFrame>
   );
