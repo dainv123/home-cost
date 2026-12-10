@@ -5,10 +5,10 @@ export function FlagNotice({
 }: {
   title: string;
   body: string;
-  tone?: "flag" | "warn";
+  tone?: "flag" | "warn" | "note";
 }) {
   return (
-    <aside className="flag" data-tone={tone}>
+    <aside className={`flag flag-${tone}`} data-tone={tone}>
       <h2>{title}</h2>
       {body ? <p>{body}</p> : null}
     </aside>

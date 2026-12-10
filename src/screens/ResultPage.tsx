@@ -66,7 +66,7 @@ export function ResultPage({
             <FlagNotice title={t("flag.uncertain.title")} body={t("flag.uncertain.body")} />
           ) : null}
           {result.flags.legal ? (
-            <FlagNotice title={t("flag.legal.title")} body={t("flag.legal.body")} />
+            <FlagNotice tone="note" title={t("flag.legal.title")} body={t("flag.legal.body")} />
           ) : null}
         </div>
         <EstimateExplain result={result} />
