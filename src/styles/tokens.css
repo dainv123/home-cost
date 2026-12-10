@@ -1,36 +1,33 @@
 :root {
-  --color-ground: #e7edf2;
+  /* Dusk corridor — cool stone + tungsten door light */
+  --color-ground: #dfe6ec;
   --color-paper: var(--color-ground);
-  --color-surface: #f5f8fa;
-  --color-ink: #1a2229;
-  --color-muted: #5a6670;
-  --color-rule: #a8b2bb;
-  --color-action: #0e4f6e;
-  --color-action-ink: #f5f8fa;
+  --color-surface: #f4f7fa;
+  --color-ink: #121820;
+  --color-muted: #5c6874;
+  --color-rule: #9aa7b3;
+  --color-action: #b86a1c;
+  --color-action-ink: #fff8f0;
   --color-flag: #9b1c28;
   --color-flag-wash: #f3e4e6;
   --color-focus: #0e4f6e;
-  --grad-sky: linear-gradient(165deg, #c9d9e6 0%, #e7edf2 42%, #d5dce3 78%, #b9c4ce 100%);
-  --grad-light: radial-gradient(120% 80% at 70% 0%, rgba(255, 255, 255, 0.55), transparent 55%);
-  --pattern-grille: repeating-linear-gradient(
-    90deg,
-    transparent,
-    transparent 23px,
-    rgba(26, 34, 41, 0.035) 23px,
-    rgba(26, 34, 41, 0.035) 24px,
-    transparent 24px,
-    transparent 47px,
-    rgba(26, 34, 41, 0.05) 47px,
-    rgba(26, 34, 41, 0.05) 48px
+  --color-hero-ink: #f5f7fa;
+  --color-hero-muted: rgba(245, 247, 250, 0.78);
+  --color-scrim: linear-gradient(
+    105deg,
+    rgba(10, 14, 20, 0.72) 0%,
+    rgba(10, 14, 20, 0.38) 46%,
+    rgba(10, 14, 20, 0.08) 78%,
+    rgba(10, 14, 20, 0.22) 100%
   );
-  --font-display: "Bahnschrift", "DIN Alternate", "Segoe UI Variable Display", "Avenir Next Condensed",
-    "Helvetica Neue", sans-serif;
-  --font-sans: "Segoe UI", "Helvetica Neue", "Noto Sans", "Liberation Sans", ui-sans-serif, system-ui,
+  --color-scrim-bottom: linear-gradient(180deg, transparent 28%, rgba(8, 11, 16, 0.58) 100%);
+  --font-display: "Be Vietnam Pro", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-sans: "Be Vietnam Pro", "Segoe UI", "Noto Sans", "Liberation Sans", ui-sans-serif, system-ui,
     sans-serif;
-  --font-num: ui-monospace, "Cascadia Code", "Source Code Pro", monospace;
-  --type-brand: 700 44px/48px var(--font-display);
-  --type-display: 600 34px/40px var(--font-display);
-  --type-title: 600 22px/28px var(--font-display);
+  --font-num: "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
+  --type-brand: 800 64px/1.02 var(--font-display);
+  --type-display: 600 30px/38px var(--font-display);
+  --type-title: 700 24px/30px var(--font-display);
   --type-body: 400 16px/26px var(--font-sans);
   --type-label: 600 13px/18px var(--font-sans);
   --type-small: 400 14px/20px var(--font-sans);
@@ -51,7 +48,8 @@
   --duration-press: 120ms;
   --duration-ui: 180ms;
   --duration-layout: 280ms;
-  --duration-hero: 560ms;
+  --duration-hero: 900ms;
+  --duration-drift: 18s;
 }
 
 *,
@@ -93,7 +91,7 @@ a {
 
 @media (max-width: 375px) {
   :root {
-    --type-brand: 700 36px/40px var(--font-display);
-    --type-display: 600 28px/34px var(--font-display);
+    --type-brand: 800 44px/1.05 var(--font-display);
+    --type-display: 600 26px/32px var(--font-display);
   }
 }

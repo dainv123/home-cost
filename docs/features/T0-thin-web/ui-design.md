@@ -11,9 +11,9 @@
 
 ## Plan and critique
 
-**S1 Landing.** Job: tin trang trong một hơi thở, rồi bắt đầu checklist — không đăng ký. Primary: *Bắt đầu checklist miễn phí*. Layout: **một composition full-bleed** — mặt phẳng khí quyển căn hộ HN/HCM (chiều sáng chiều + lưới bê tông CSS), brand **Ước tính sửa nhà** hero-level, một headline, một dòng ngắn, một CTA; trust / ví dụ / footer **dưới nếp gấp**.
+**S1 Landing.** Job: tin trang trong một hơi thở, rồi bắt đầu checklist — không đăng ký. Primary: *Bắt đầu checklist miễn phí*. Layout: **một composition full-bleed** — ảnh hành lang căn hộ HN/HCM lúc chạng vạng (`/media/hero-dusk-corridor.jpg`) + scrim, brand **Ước tính sửa nhà** hero-level chữ trắng, một headline, một dòng ngắn, CTA tungsten; trust / ví dụ / footer **dưới nếp gấp**.
 
-Critique (REDESIGN): bỏ toàn bộ gazette (masthead nhỏ, double hairline, giấy cream `#F3F1EB`, serif Palatino/newspaper). Đó khớp cliché cream+serif và feedback “UI chán”. Trust + sample không còn trong first viewport (vẫn giữ copy keys, cuộn xuống). Place `HN/HCM · 2026` xuống dưới fold, không cạnh tranh brand.
+Critique (REDESIGN 2): cool-gray CSS-only atmosphere bị user chê “web 2000”. Thay bằng **Dusk corridor** — ảnh thật full-bleed, Be Vietnam Pro 800, accent `#B86A1C` khớp ánh cửa. Không gazette, không flat wash trống.
 
 **S2 Checklist.** Job: điền metadata + mức 1–25 (+ CC) đến completer. Primary: *Xem ước tính*. Layout: một trang form, hai khối (Căn / Hiện trạng), cùng hệ cool-ink — header gọn (brand nhỏ + về trang đầu), không wizard, không pill severity.
 
@@ -472,3 +472,4 @@ none — behaviours placed; first-viewport composition locked by user feedback 2
 
 - 2026-12-10 — user delegated complete-the-app; first direction: calm print-like paper/ink gazette.
 - 2026-12-10 — user: "UI chán vay. designer dau roi" — gazette cream+serif feels boring / AI cliché. **REDESIGN** to cool urban afternoon / concrete-ink / HN–HCM apartment atmosphere; brand hero-level; first viewport = brand + headline + one line + CTA + full-bleed atmosphere only; keep behaviours + copy keys; no paywall/email/decorative cards. `approved: delegated — user wants designer now`.
+- 2026-12-10 — user: cool-gray pass looks like “web 2000”, disappointed, demands **siêu designer**. **REDESIGN 2 → Dusk corridor**: photoreal dusk corridor hero, tungsten CTA `#B86A1C`, Be Vietnam Pro + IBM Plex Mono numerals; kill empty left-stack on flat wash.

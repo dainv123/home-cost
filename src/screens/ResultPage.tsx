@@ -43,7 +43,7 @@ export function ResultPage({
         </InkButton>
       </div>
       <SectionRail />
-      <main id="main">
+      <main id="main" className="result-panel">
         <p className="group-h">{t("result.label")}</p>
         <EstimateRange p25={result.p25Vnd} p75={result.p75Vnd} />
         <p className="muted">

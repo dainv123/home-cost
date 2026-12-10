@@ -32,7 +32,7 @@ export function LandingPage({
           <h1 id="main" className="display" tabIndex={-1}>
             {t("landing.headline")}
           </h1>
-          <p>{t("landing.subhead")}</p>
+          <p className="lede">{t("landing.subhead")}</p>
           <InkButton type="button" onClick={onStart}>
             {t("landing.cta")}
           </InkButton>
