@@ -64,7 +64,12 @@ export function ResultPage({
             <span className="sr-only">{t("result.whySearchLabel")}</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <circle cx="7" cy="7" r="4.5" stroke="currentColor" strokeWidth="1.4" />
-              <path d="M10.5 10.5 13.5 13.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+              <path
+                d="M10.5 10.5 13.5 13.5"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+              />
             </svg>
             <input
               type="search"
@@ -81,6 +86,7 @@ export function ResultPage({
       </header>
 
       <main id="main" className="result-lumina">
+        {/* First viewport matches design: money | why | next-up only */}
         <div className="result-lumina-grid">
           <section className="result-lumina-left" aria-labelledby="range-heading">
             <h1 id="range-heading" className="sr-only">
@@ -147,29 +153,6 @@ export function ResultPage({
                 </div>
               ) : null}
             </div>
-
-            {hasFlags ? (
-              <section className="flag-stack ux-flags" aria-label={t("result.flags")}>
-                {result.flags.structural ? (
-                  <FlagNotice
-                    title={t("flag.structure.title")}
-                    body={t("flag.structure.body")}
-                    cta={t("flag.structure.cta")}
-                  />
-                ) : null}
-                {result.flags.uncertain ? (
-                  <FlagNotice title={t("flag.uncertain.title")} body={t("flag.uncertain.body")} />
-                ) : null}
-                {result.flags.legal ? (
-                  <FlagNotice
-                    tone="warn"
-                    title={t("flag.legal.title")}
-                    body={t("flag.legal.body")}
-                    cta={t("flag.legal.cta")}
-                  />
-                ) : null}
-              </section>
-            ) : null}
           </section>
 
           <div className="result-lumina-center">
@@ -180,6 +163,29 @@ export function ResultPage({
             <NextStepChoices />
           </aside>
         </div>
+
+        {hasFlags ? (
+          <section className="result-lumina-flags" aria-label={t("result.flags")}>
+            {result.flags.structural ? (
+              <FlagNotice
+                title={t("flag.structure.title")}
+                body={t("flag.structure.body")}
+                cta={t("flag.structure.cta")}
+              />
+            ) : null}
+            {result.flags.uncertain ? (
+              <FlagNotice title={t("flag.uncertain.title")} body={t("flag.uncertain.body")} />
+            ) : null}
+            {result.flags.legal ? (
+              <FlagNotice
+                tone="warn"
+                title={t("flag.legal.title")}
+                body={t("flag.legal.body")}
+                cta={t("flag.legal.cta")}
+              />
+            ) : null}
+          </section>
+        ) : null}
       </main>
 
       <PageFooter text={t("result.disclaimer")} />

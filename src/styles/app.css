@@ -1807,10 +1807,72 @@
   background: #111;
 }
 
-.result-lumina-page .page-footer,
-.result-lumina-page footer {
-  margin-top: 36px;
-  color: var(--color-muted);
+/* Flags + disclaimer sit BELOW the design first viewport */
+.result-lumina-flags {
+  margin-top: 40px;
+  max-width: 36rem;
+  display: grid;
+  gap: 12px;
+}
+
+.result-lumina-page .flag {
+  background: #ebebeb;
+  border: 0;
+  border-left: 4px solid #111;
+  border-radius: 0;
+  padding: 18px 20px;
+  box-shadow: none;
+}
+
+.result-lumina-page .flag h2,
+.result-lumina-page .flag-flag h2,
+.result-lumina-page .flag-warn h2 {
+  margin: 0 0 8px;
+  color: #111;
+  font: 700 15px/1.35 var(--font-sans);
+}
+
+.result-lumina-page .flag p {
+  margin: 0;
+  color: #333;
+  font: 400 14px/1.5 var(--font-sans);
+}
+
+.result-lumina-page .flag p.flag-cta,
+.result-lumina-page .flag-flag p.flag-cta,
+.result-lumina-page .flag-warn p.flag-cta {
+  margin-top: 10px;
+  color: #111;
+  font-weight: 700;
+}
+
+.result-lumina-page .footer {
+  margin-top: 28px;
+  max-width: 42rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: 400 13px/1.55 var(--font-sans);
+  color: #888;
+}
+
+.result-lumina-page .brand-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #111;
+  padding: 5px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.result-lumina-center .lumina-why {
+  min-height: 520px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.result-lumina-left .range .range-nums {
+  display: block;
 }
 
 @media (max-width: 980px) {
