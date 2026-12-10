@@ -49,6 +49,24 @@ export function ChecklistPage({
   const answeredItems = totalItems - unansweredItemIds(answers).length;
   const progress = totalItems === 0 ? 0 : Math.round((answeredItems / totalItems) * 100);
   const metaReady = Object.keys(errors).length === 0;
+  const metaMissing = Object.keys(errors).length;
+
+  function focusFirstGap() {
+    if (!metaReady) {
+      const el = document.querySelector<HTMLElement>(
+        "#city, #district, #area, #wc, #floor, input[name='houseType']",
+      );
+      el?.focus();
+      el?.scrollIntoView({ block: "center", behavior: "smooth" });
+      return;
+    }
+    const first = unansweredItemIds(answers)[0] as ItemId | undefined;
+    const el = first
+      ? document.querySelector<HTMLInputElement>(`input[name="sev-${first}"]`)
+      : null;
+    el?.focus();
+    el?.closest(".severity")?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
 
   return (
     <PageFrame>
@@ -59,31 +77,35 @@ export function ChecklistPage({
         </button>
       </header>
 
+      <div className="progress-sticky" aria-hidden={false}>
+        <div className="progress-sticky-row">
+          <p className="progress-sticky-label">
+            {metaReady
+              ? t("checklist.progressShort", { done: answeredItems, total: totalItems })
+              : t("checklist.metaPending")}
+          </p>
+          <span className="progress-sticky-pct">{progress}%</span>
+        </div>
+        <div
+          className="progress-track"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
+          aria-label={t("checklist.progress", {
+            done: answeredItems,
+            total: totalItems,
+            meta: metaReady ? t("checklist.metaReady") : t("checklist.metaPending"),
+          })}
+        >
+          <span className="progress-fill" style={{ width: `${progress}%` }} />
+        </div>
+      </div>
+
       <main id="main" className="checklist-shell">
         <div className="checklist-head">
-          <p className="meta-chip">I · Checklist</p>
           <h1 className="title">{t("checklist.title")}</h1>
-          <p className="checklist-progress-label muted">
-            {t("checklist.progress", {
-              done: answeredItems,
-              total: totalItems,
-              meta: metaReady ? t("checklist.metaReady") : t("checklist.metaPending"),
-            })}
-          </p>
-          <div
-            className="progress-track"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={progress}
-            aria-label={t("checklist.progress", {
-              done: answeredItems,
-              total: totalItems,
-              meta: metaReady ? t("checklist.metaReady") : t("checklist.metaPending"),
-            })}
-          >
-            <span className="progress-fill" style={{ width: `${progress}%` }} />
-          </div>
+          <p className="checklist-lede muted">{t("checklist.lede")}</p>
         </div>
 
         {attempted && !isCompleter(answers) ? (
@@ -92,13 +114,24 @@ export function ChecklistPage({
           </p>
         ) : null}
 
-        <section className="form-block" aria-labelledby="meta-heading">
+        <section
+          className={metaReady ? "form-block is-ready" : "form-block"}
+          aria-labelledby="meta-heading"
+        >
           <div className="form-block-head">
-            <h2 id="meta-heading" className="form-block-title">
-              1. {t("meta.section")}
-            </h2>
-            <p className="muted form-block-hint">{t("meta.hint")}</p>
+            <div>
+              <p className="step-kicker">{t("checklist.step1")}</p>
+              <h2 id="meta-heading" className="form-block-title">
+                {t("meta.section")}
+              </h2>
+            </div>
+            <span className={metaReady ? "step-badge on" : "step-badge"}>
+              {metaReady
+                ? t("checklist.stepDone")
+                : t("checklist.stepLeft", { n: metaMissing })}
+            </span>
           </div>
+          <p className="muted form-block-hint">{t("meta.hint")}</p>
           <ChoiceRow
             legend={t("meta.houseType")}
             name="houseType"
@@ -202,22 +235,34 @@ export function ChecklistPage({
 
         <section className="form-block" aria-labelledby="items-heading">
           <div className="form-block-head">
-            <h2 id="items-heading" className="form-block-title">
-              2. {t("items.section")}
-            </h2>
-            <p className="muted form-block-hint">{t("items.hint")}</p>
+            <div>
+              <p className="step-kicker">{t("checklist.step2")}</p>
+              <h2 id="items-heading" className="form-block-title">
+                {t("items.section")}
+              </h2>
+            </div>
+            <span className="step-badge">
+              {t("checklist.progressShort", { done: answeredItems, total: totalItems })}
+            </span>
           </div>
+          <p className="muted form-block-hint">{t("items.hint")}</p>
           {groups.map((row) => {
             const done = row.items.filter((i) => {
               const s = answers.severityByItemId[i.id];
               return s === "none" || s === "light" || s === "heavy";
             }).length;
+            const complete = done === row.items.length && row.items.length > 0;
             return (
-              <section key={row.g} className="item-group">
+              <section
+                key={row.g}
+                className={complete ? "item-group is-complete" : "item-group"}
+              >
                 <div className="item-group-head">
                   <h3 className="group-h">{t(`group.${row.g}` as CopyKey)}</h3>
-                  <span className="item-group-count muted">
-                    {done}/{row.items.length}
+                  <span className={complete ? "item-group-count on" : "item-group-count muted"}>
+                    {complete
+                      ? t("checklist.groupDone")
+                      : `${done}/${row.items.length}`}
                   </span>
                 </div>
                 {row.items.map((item) => (
@@ -242,14 +287,9 @@ export function ChecklistPage({
 
       <CompleterBar
         remaining={remaining}
+        progress={progress}
         onSubmit={() => {
-          if (!isCompleter(answers)) {
-            const first = unansweredItemIds(answers)[0] as ItemId | undefined;
-            const el = first
-              ? document.querySelector<HTMLInputElement>(`input[name="sev-${first}"]`)
-              : document.querySelector<HTMLInputElement>("select, input");
-            el?.focus();
-          }
+          if (!isCompleter(answers)) focusFirstGap();
           onSubmit();
         }}
       />

@@ -45,6 +45,7 @@ export function ResultPage({
   ].filter(Boolean) as string[];
 
   const buffer = cashBufferHint(result.p25Vnd, result.p75Vnd);
+  const hasFlags = result.flags.structural || result.flags.uncertain || result.flags.legal;
 
   return (
     <PageFrame>
@@ -56,47 +57,25 @@ export function ResultPage({
       </header>
 
       <main id="main" className="result-shell">
-        <p className="meta-chip">II · {t("result.label")}</p>
-
         <section className="result-hero" aria-labelledby="range-heading">
-          <h1 id="range-heading" className="sr-only">
-            {t("result.label")}
+          <p className="step-kicker">{t("result.kicker")}</p>
+          <h1 id="range-heading" className="result-title">
+            {t("result.heading")}
           </h1>
+          <p className="result-lede muted">{t("result.lede")}</p>
+
           <EstimateRange p25={result.p25Vnd} p75={result.p75Vnd} />
+
           <ul className="result-chips" aria-label={t("result.summary")}>
             {chips.map((c) => (
               <li key={c}>{c}</li>
             ))}
           </ul>
+
           <CashBufferHint buffer={buffer} />
-          <div className="result-actions">
-            <InkButton type="button" onClick={onCopy}>
-              {t("share.copy")}
-            </InkButton>
-            <InkButton type="button" variant="ghost" onClick={onEdit}>
-              {t("result.edit")}
-            </InkButton>
-            {copied ? (
-              <p className="share-ok" aria-live="polite">
-                {t("share.copied")}
-              </p>
-            ) : null}
-          </div>
-          {fallbackUrl ? (
-            <div className="field share-fallback">
-              <label htmlFor="share-url">{t("share.urlLabel")}</label>
-              <p className="field-error">{t("share.copyFail")}</p>
-              <input
-                id="share-url"
-                readOnly
-                value={fallbackUrl}
-                onFocus={(e) => e.target.select()}
-              />
-            </div>
-          ) : null}
         </section>
 
-        {(result.flags.structural || result.flags.uncertain || result.flags.legal) && (
+        {hasFlags ? (
           <section className="flag-stack" aria-label={t("result.flags")}>
             {result.flags.structural ? (
               <FlagNotice
@@ -117,11 +96,41 @@ export function ResultPage({
               />
             ) : null}
           </section>
-        )}
+        ) : null}
 
-        {/* Trust (explain) before decision (next steps) — F04 then F06 */}
-        <EstimateExplain result={result} answers={answers} />
         <NextStepChoices />
+
+        <section className="share-panel" aria-label={t("share.copy")}>
+          <h2 className="share-panel-title">{t("share.panelTitle")}</h2>
+          <p className="muted share-panel-hint">{t("share.panelHint")}</p>
+          <div className="result-actions">
+            <InkButton type="button" onClick={onCopy}>
+              {t("share.copy")}
+            </InkButton>
+            <InkButton type="button" variant="ghost" onClick={onEdit}>
+              {t("result.edit")}
+            </InkButton>
+          </div>
+          {copied ? (
+            <p className="share-ok" aria-live="polite">
+              {t("share.copied")}
+            </p>
+          ) : null}
+          {fallbackUrl ? (
+            <div className="field share-fallback">
+              <label htmlFor="share-url">{t("share.urlLabel")}</label>
+              <p className="field-error">{t("share.copyFail")}</p>
+              <input
+                id="share-url"
+                readOnly
+                value={fallbackUrl}
+                onFocus={(e) => e.target.select()}
+              />
+            </div>
+          ) : null}
+        </section>
+
+        <EstimateExplain result={result} answers={answers} />
       </main>
 
       <PageFooter text={t("result.disclaimer")} />

@@ -15,15 +15,21 @@ export function SeverityRow({
   onChange: (id: ItemId, s: Exclude<Severity, "na">) => void;
 }) {
   const label = t(`item.${id}` as CopyKey);
+  const answered = value === "none" || value === "light" || value === "heavy";
+
   return (
-    <div className="severity">
+    <div className={answered ? "severity is-answered" : "severity is-pending"}>
       <div className="severity-copy">
         <span className="severity-label">{label}</span>
         {legal ? <div className="muted legal-note">{t("legal.note")}</div> : null}
+        {!answered ? <p className="severity-need">{t("severity.need")}</p> : null}
       </div>
       <div className="seg sev-seg" role="radiogroup" aria-label={label}>
         {SEVS.map((s) => (
-          <label key={s} className={value === s ? `seg-opt on sev-${s}` : `seg-opt sev-${s}`}>
+          <label
+            key={s}
+            className={value === s ? `seg-opt on sev-${s}` : `seg-opt sev-${s}`}
+          >
             <input
               type="radio"
               name={`sev-${id}`}

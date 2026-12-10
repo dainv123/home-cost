@@ -3,24 +3,30 @@ import { InkButton } from "./InkButton";
 
 export function CompleterBar({
   remaining,
+  progress,
   onSubmit,
 }: {
   remaining: number;
+  progress: number;
   onSubmit: () => void;
 }) {
-  const text =
-    remaining === 0 ? t("checklist.remainingZero") : t("checklist.remaining", { n: remaining });
+  const ready = remaining === 0;
+  const text = ready ? t("checklist.remainingZero") : t("checklist.remaining", { n: remaining });
+
   return (
-    <div className="completer" data-ready={remaining === 0 ? "true" : "false"}>
-      <p className="completer-status" aria-live="polite">
-        {text}
-      </p>
+    <div className="completer" data-ready={ready ? "true" : "false"}>
+      <div className="completer-copy">
+        <p className="completer-status" aria-live="polite">
+          {text}
+        </p>
+        <p className="completer-pct muted">{t("checklist.progressPct", { pct: progress })}</p>
+      </div>
       <InkButton
         type="button"
         onClick={onSubmit}
-        aria-label={remaining === 0 ? t("checklist.cta") : t("checklist.ctaBlocked")}
+        aria-label={ready ? t("checklist.cta") : t("checklist.ctaBlocked")}
       >
-        {remaining === 0 ? t("checklist.cta") : t("checklist.ctaBlocked")}
+        {ready ? t("checklist.cta") : t("checklist.ctaBlocked")}
       </InkButton>
     </div>
   );
