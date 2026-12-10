@@ -154,20 +154,22 @@ export function ChecklistPage({
           />
         </div>
         {showAlley ? (
-          <label className="choice-row">
+          <label className="check-line">
             <input
               type="checkbox"
               checked={answers.alleyUnder3m}
               onChange={(e) => set("alleyUnder3m", e.target.checked)}
             />
-            {t("meta.alley")} — {t("meta.alley.yes")}
+            <span>
+              {t("meta.alley")} — {t("meta.alley.yes")}
+            </span>
           </label>
         ) : null}
 
         <h2 className="group-h">{t("items.section")}</h2>
-        <p className="muted">{t("items.hint")}</p>
+        <p className="section-hint muted">{t("items.hint")}</p>
         {groups.map((row) => (
-          <section key={row.g}>
+          <section key={row.g} className="item-group">
             <h3 className="group-h">{t(`group.${row.g}` as CopyKey)}</h3>
             {row.items.map((item) => (
               <SeverityRow

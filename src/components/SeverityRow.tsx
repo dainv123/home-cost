@@ -17,20 +17,20 @@ export function SeverityRow({
   const label = t(`item.${id}` as CopyKey);
   return (
     <div className="severity">
-      <div>
-        {label}
-        {legal ? <div className="muted">{t("legal.note")}</div> : null}
+      <div className="severity-copy">
+        <span className="severity-label">{label}</span>
+        {legal ? <div className="muted legal-note">{t("legal.note")}</div> : null}
       </div>
-      <div className="opts" role="radiogroup" aria-label={label}>
+      <div className="seg sev-seg" role="radiogroup" aria-label={label}>
         {SEVS.map((s) => (
-          <label key={s}>
+          <label key={s} className={value === s ? `seg-opt on sev-${s}` : `seg-opt sev-${s}`}>
             <input
               type="radio"
               name={`sev-${id}`}
               checked={value === s}
               onChange={() => onChange(id, s)}
             />
-            {t(`severity.${s}`)}
+            <span>{t(`severity.${s}`)}</span>
           </label>
         ))}
       </div>

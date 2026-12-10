@@ -12,10 +12,14 @@ export function CompleterBar({
     remaining === 0 ? t("checklist.remainingZero") : t("checklist.remaining", { n: remaining });
   return (
     <div className="completer">
-      <p aria-live="polite" style={{ margin: 0 }}>
+      <p className="completer-status" aria-live="polite">
         {text}
       </p>
-      <InkButton type="button" onClick={onSubmit} aria-label={remaining === 0 ? t("checklist.cta") : t("checklist.ctaBlocked")}>
+      <InkButton
+        type="button"
+        onClick={onSubmit}
+        aria-label={remaining === 0 ? t("checklist.cta") : t("checklist.ctaBlocked")}
+      >
         {t("checklist.cta")}
       </InkButton>
     </div>

@@ -12,11 +12,11 @@ export function ChoiceRow({
   onChange: (value: string) => void;
 }) {
   return (
-    <fieldset className="field">
+    <fieldset className="field choice-field">
       <legend>{legend}</legend>
-      <div className="choice-row">
+      <div className="seg" role="presentation">
         {options.map((opt) => (
-          <label key={opt.value}>
+          <label key={opt.value} className={value === opt.value ? "seg-opt on" : "seg-opt"}>
             <input
               type="radio"
               name={name}
@@ -24,7 +24,7 @@ export function ChoiceRow({
               checked={value === opt.value}
               onChange={() => onChange(opt.value)}
             />
-            {opt.label}
+            <span>{opt.label}</span>
           </label>
         ))}
       </div>

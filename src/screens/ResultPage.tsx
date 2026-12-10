@@ -45,26 +45,36 @@ export function ResultPage({
       <SectionRail />
       <main id="main" className="result-panel">
         <p className="group-h">{t("result.label")}</p>
-        <EstimateRange p25={result.p25Vnd} p75={result.p75Vnd} />
-        <p className="muted">
+        <div className="range-block">
+          <EstimateRange p25={result.p25Vnd} p75={result.p75Vnd} />
+        </div>
+        <p className="result-meta">
           {typeLabel} {answers.areaM2} {t("meta.area.suffix")}, {district}, {cityLabel} ·{" "}
           {answers.wcCount} WC
           {answers.yearBuilt ? ` · ${answers.yearBuilt}` : ""}
         </p>
         <SourceCite href={result.citationUrl} />
-        {result.flags.structural ? (
-          <FlagNotice title={t("flag.structure.title")} body={t("flag.structure.body")} />
-        ) : null}
-        {result.flags.uncertain ? (
-          <FlagNotice title={t("flag.uncertain.title")} body={t("flag.uncertain.body")} />
-        ) : null}
-        {result.flags.legal ? (
-          <FlagNotice title={t("flag.legal.title")} body={t("flag.legal.body")} />
-        ) : null}
-        <InkButton type="button" variant="secondary" onClick={onCopy}>
-          {t("share.copy")}
-        </InkButton>
-        {copied ? <p aria-live="polite">{t("share.copied")}</p> : null}
+        <div className="flag-stack">
+          {result.flags.structural ? (
+            <FlagNotice title={t("flag.structure.title")} body={t("flag.structure.body")} />
+          ) : null}
+          {result.flags.uncertain ? (
+            <FlagNotice title={t("flag.uncertain.title")} body={t("flag.uncertain.body")} />
+          ) : null}
+          {result.flags.legal ? (
+            <FlagNotice title={t("flag.legal.title")} body={t("flag.legal.body")} />
+          ) : null}
+        </div>
+        <div className="result-actions">
+          <InkButton type="button" variant="secondary" onClick={onCopy}>
+            {t("share.copy")}
+          </InkButton>
+          {copied ? (
+            <p className="share-ok" aria-live="polite">
+              {t("share.copied")}
+            </p>
+          ) : null}
+        </div>
         {fallbackUrl ? (
           <div className="field">
             <label htmlFor="share-url">{t("share.urlLabel")}</label>
