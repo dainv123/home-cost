@@ -1,13 +1,15 @@
 import { DISTRICTS } from "../data/catalog";
 import { BrandMark } from "../components/BrandMark";
+import { CashBufferHint } from "../components/CashBufferHint";
 import { EstimateExplain } from "../components/EstimateExplain";
 import { EstimateRange } from "../components/EstimateRange";
 import { FlagNotice } from "../components/FlagNotice";
 import { InkButton } from "../components/InkButton";
+import { NextStepChoices } from "../components/NextStepChoices";
 import { PageFooter } from "../components/PageFooter";
 import { PageFrame } from "../components/PageFrame";
 import { t } from "../copy/vi";
-import type { EstimateResult } from "../engine/estimate";
+import { cashBufferHint, type EstimateResult } from "../engine/estimate";
 import type { Answers } from "../engine/formRules";
 
 export function ResultPage({
@@ -42,6 +44,8 @@ export function ResultPage({
     answers.yearBuilt || null,
   ].filter(Boolean) as string[];
 
+  const buffer = cashBufferHint(result.p25Vnd, result.p75Vnd);
+
   return (
     <PageFrame>
       <header className="topbar">
@@ -59,6 +63,7 @@ export function ResultPage({
             {t("result.label")}
           </h1>
           <EstimateRange p25={result.p25Vnd} p75={result.p75Vnd} />
+          <CashBufferHint buffer={buffer} />
           <ul className="result-chips" aria-label={t("result.summary")}>
             {chips.map((c) => (
               <li key={c}>{c}</li>
@@ -94,16 +99,27 @@ export function ResultPage({
         {(result.flags.structural || result.flags.uncertain || result.flags.legal) && (
           <section className="flag-stack" aria-label={t("result.flags")}>
             {result.flags.structural ? (
-              <FlagNotice title={t("flag.structure.title")} body={t("flag.structure.body")} />
+              <FlagNotice
+                title={t("flag.structure.title")}
+                body={t("flag.structure.body")}
+                cta={t("flag.structure.cta")}
+              />
             ) : null}
             {result.flags.uncertain ? (
               <FlagNotice title={t("flag.uncertain.title")} body={t("flag.uncertain.body")} />
             ) : null}
             {result.flags.legal ? (
-              <FlagNotice tone="note" title={t("flag.legal.title")} body={t("flag.legal.body")} />
+              <FlagNotice
+                tone="note"
+                title={t("flag.legal.title")}
+                body={t("flag.legal.body")}
+                cta={t("flag.legal.cta")}
+              />
             ) : null}
           </section>
         )}
+
+        <NextStepChoices />
 
         <EstimateExplain result={result} answers={answers} />
       </main>

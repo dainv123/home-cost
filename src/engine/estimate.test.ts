@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { ITEMS } from "../data/catalog";
-import { estimate, legalMoney, naiveSumWouldDiffer, usesLlm } from "./estimate";
+import {
+  cashBufferHint,
+  estimate,
+  legalMoney,
+  naiveSumWouldDiffer,
+  usesLlm,
+} from "./estimate";
 import { applyNaForHidden, emptyAnswers, itemVisible, type Answers } from "./formRules";
 
 function base(): Answers {
@@ -78,5 +84,20 @@ describe("estimate", () => {
     const a = base();
     a.severityByItemId["17"] = "light";
     expect(estimate(a).citationUrl.startsWith("https://")).toBe(true);
+  });
+
+  it("cash buffer is 15% of repair mid ±20%, separate from range", () => {
+    const buffer = cashBufferHint(80_000_000, 120_000_000);
+    expect(buffer.pctOfRepairMid).toBe(15);
+    expect(buffer.midVnd).toBe(15_000_000);
+    expect(buffer.lowVnd).toBe(12_000_000);
+    expect(buffer.highVnd).toBe(18_000_000);
+  });
+
+  it("cash buffer is zero when repair range is zero", () => {
+    const buffer = cashBufferHint(0, 0);
+    expect(buffer.midVnd).toBe(0);
+    expect(buffer.lowVnd).toBe(0);
+    expect(buffer.highVnd).toBe(0);
   });
 });
