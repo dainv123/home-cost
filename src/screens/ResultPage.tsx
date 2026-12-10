@@ -96,7 +96,30 @@ export function ResultPage({
 
         <section className="ux-share" aria-label={t("share.copy")}>
           <div className="ux-share-row">
-            <InkButton type="button" variant="secondary" onClick={onCopy}>
+            <InkButton type="button" variant="primary" className="ink-btn-icon" onClick={onCopy}>
+              <svg
+                className="ink-btn__icon"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6.4 9.6a3.2 3.2 0 0 0 4.53.15l1.6-1.6a3.2 3.2 0 0 0-4.53-4.53L7.2 4.4"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M9.6 6.4a3.2 3.2 0 0 0-4.53-.15l-1.6 1.6a3.2 3.2 0 1 0 4.53 4.53L8.8 11.6"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
               {t("share.copy")}
             </InkButton>
             <button type="button" className="ux-text-btn" onClick={onEdit}>

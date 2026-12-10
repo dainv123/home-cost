@@ -337,6 +337,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   min-height: 48px;
   padding: var(--space-3) var(--space-6);
   border-radius: var(--radius-m);
@@ -395,6 +396,10 @@
   opacity: 0.45;
   cursor: not-allowed;
   filter: none;
+}
+.ink-btn__icon {
+  flex-shrink: 0;
+  display: block;
 }
 
 .field {
