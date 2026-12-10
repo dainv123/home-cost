@@ -94,6 +94,11 @@ a {
   *::after {
     animation: none !important;
     transition-duration: 120ms !important;
+  }
+  .atmosphere-glow,
+  .atmosphere-astro,
+  .ink-btn,
+  .screen-stage {
     transform: none !important;
   }
 }

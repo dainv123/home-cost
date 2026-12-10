@@ -11,7 +11,7 @@ export function CompleterBar({
   const text =
     remaining === 0 ? t("checklist.remainingZero") : t("checklist.remaining", { n: remaining });
   return (
-    <div className="completer">
+    <div className="completer" data-ready={remaining === 0 ? "true" : "false"}>
       <p className="completer-status" aria-live="polite">
         {text}
       </p>

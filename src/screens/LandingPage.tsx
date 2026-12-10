@@ -2,6 +2,7 @@ import { Atmosphere } from "../components/Atmosphere";
 import { BrandMark } from "../components/BrandMark";
 import { FlagNotice } from "../components/FlagNotice";
 import { InkButton } from "../components/InkButton";
+import { Reveal } from "../components/Reveal";
 import { t } from "../copy/vi";
 
 export function LandingPage({
@@ -47,7 +48,7 @@ export function LandingPage({
       </section>
 
       <section className="trust-band" aria-label={t("brand.place")}>
-        <div className="trust-inner">
+        <Reveal className="trust-inner">
           <p className="meta-chip">II · Trust passport</p>
           <p className="trust-lead">{t("landing.trust")}</p>
           <div className="ember-rule" />
@@ -56,7 +57,7 @@ export function LandingPage({
             {t("landing.sample")}
           </p>
           <p className="footer-copy">{t("landing.footer")}</p>
-        </div>
+        </Reveal>
       </section>
     </div>
   );
