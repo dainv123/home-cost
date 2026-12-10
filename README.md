@@ -13,36 +13,23 @@ npm run build # output → dist/
 
 Số trên trang là ước tính thị trường / chào thầu web 2026 (có URL nguồn), không cam kết thi công.
 
-## Deploy Cloudflare Pages
+## Deploy Cloudflare (Workers Static Assets)
 
-App là static Vite (không cần Functions / env).
+App là static Vite SPA. Repo có `wrangler.toml` (`assets.directory = ./dist`).
 
-### Cách 1 — Connect Git (khuyên dùng)
+### Cách 1 — Workers Builds + Git (đang dùng)
 
-1. Merge PR vào `main` (hoặc chọn branch production bạn muốn).
-2. Vào [Cloudflare Dashboard → Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) → **Create** → **Pages** → **Connect to Git**.
-3. Authorize GitHub, chọn repo `dainv123/home-cost`.
-4. Build settings:
+1. Cloudflare → Workers & Pages → project `uoc-tinh-sua-nha` → Settings → Builds.
+2. Build command: `npm run build`
+3. Deploy command: `npx wrangler deploy` (mặc định Workers Builds)
+4. Production branch: `main`
+5. Merge / push → Cloudflare build + deploy.
 
-| Field | Value |
-| --- | --- |
-| Framework preset | React (Vite) hoặc None |
-| Production branch | `main` |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Root directory | `/` (để trống) |
-| Environment variables | không cần |
-
-5. **Save and Deploy** → URL dạng `https://<project>.pages.dev`.
-6. (Tuỳ chọn) Custom domain: Pages project → **Custom domains** → Add.
-
-Sau đó mỗi push `main` = production; branch/PR = preview URL.
-
-### Cách 2 — CLI (một lần / CI)
+### Cách 2 — CLI local
 
 ```bash
-npm run build
-npx wrangler pages deploy dist --project-name=uoc-tinh-sua-nha
+npm run deploy
+# hoặc: npm run build && npx wrangler deploy
 ```
 
-Cần đăng nhập Cloudflare (`npx wrangler login`) hoặc token `CLOUDFLARE_API_TOKEN` có quyền Pages.
+Cần `npx wrangler login` hoặc `CLOUDFLARE_API_TOKEN`.
