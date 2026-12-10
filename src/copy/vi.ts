@@ -120,13 +120,25 @@ export const vi = {
   "result.whyRateUnit": "đ/đơn vị",
   "flag.structure.title": "Bắt buộc kiểm định kết cấu",
   "flag.structure.body":
-    "Có hạng mục kết cấu mức nặng (#1–#3). Khoảng trên không gồm số gia cố bịa. Thuê kiểm định trước đặt cọc.",
+    "Có hạng mục kết cấu mức nặng (#1–#3). Khoảng trên không gồm số gia cố bịa.",
+  "flag.structure.cta": "Thuê kiểm định kết cấu trước đặt cọc.",
   "flag.uncertain.title": "Bất định cao",
   "flag.uncertain.body":
     "Tỉ lệ khoảng trước khi kẹp lớn hơn 2,5. Số đang hiện đã kẹp. Nên kiểm định thay vì tin khoảng hẹp.",
   "flag.legal.title": "Kiểm tra pháp lý — không cộng tiền",
   "flag.legal.body":
     "Có cơi nới/nâng tầng hoặc nghi lộ giới. Tự kiểm hồ sơ (sổ, hiện trạng, lộ giới). Trang này không bán dịch vụ pháp lý.",
+  "flag.legal.cta": "Kiểm tra sổ / quy hoạch / lộ giới trước đặt cọc.",
+  "buffer.title": "Dự phòng tiền mặt gần hạn (ước)",
+  "buffer.note":
+    "Gợi ý ~{pct}% giữa khoảng sửa (±20%), cho 30–90 ngày tới — không phải tổng phí đóng căn. [assumption]",
+  "next.title": "Bạn định làm gì tiếp?",
+  "next.hint": "Chọn một hướng — trang này không bảo bạn nên mua hay bỏ.",
+  "next.negotiate": "Hỏi bớt / thương lượng",
+  "next.delay": "Trì hoãn đặt cọc để kiểm thêm",
+  "next.walk": "Bỏ căn này",
+  "next.keep": "Tiếp tục xem / kiểm trước khi chốt",
+  "next.ack": "Đã ghi nhận lựa chọn của bạn. Quyết định cuối cùng là của bạn.",
   "share.copy": "Sao chép liên kết để gửi bạn",
   "share.copied": "Đã sao chép liên kết. Không chứa tên, SĐT, địa chỉ căn.",
   "share.copyFail": "Không sao chép được. Chọn liên kết dưới và sao chép tay.",

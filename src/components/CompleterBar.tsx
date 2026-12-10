@@ -20,7 +20,7 @@ export function CompleterBar({
         onClick={onSubmit}
         aria-label={remaining === 0 ? t("checklist.cta") : t("checklist.ctaBlocked")}
       >
-        {t("checklist.cta")}
+        {remaining === 0 ? t("checklist.cta") : t("checklist.ctaBlocked")}
       </InkButton>
     </div>
   );

@@ -154,4 +154,23 @@ export function usesLlm(): false {
   return false;
 }
 
+/** Near-term cash buffer hint from repair mid — assumption, not cash-to-close. */
+export type CashBuffer = {
+  lowVnd: number;
+  highVnd: number;
+  midVnd: number;
+  pctOfRepairMid: number;
+};
+
+export function cashBufferHint(p25Vnd: number, p75Vnd: number): CashBuffer {
+  const repairMid = (p25Vnd + p75Vnd) / 2;
+  const bufferMid = repairMid * 0.15;
+  return {
+    midVnd: Math.round(bufferMid),
+    lowVnd: Math.round(bufferMid * 0.8),
+    highVnd: Math.round(bufferMid * 1.2),
+    pctOfRepairMid: 15,
+  };
+}
+
 export type { Severity };

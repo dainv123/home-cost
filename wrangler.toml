@@ -1,0 +1,7 @@
+name = "uoc-tinh-sua-nha"
+compatibility_date = "2025-12-01"
+
+# Static Vite SPA — Workers Builds runs `npm run build` then deploys assets.
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
