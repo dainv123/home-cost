@@ -7,6 +7,6 @@ export default defineConfig({
   server: { allowedHosts: true },
   test: {
     environment: "node",
-    include: ["src/engine/**/*.test.ts"],
+    include: ["src/**/*.test.ts"],
   },
 });

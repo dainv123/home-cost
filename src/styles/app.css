@@ -578,6 +578,10 @@
   margin: calc(var(--space-2) * -1) 0 var(--space-4);
 }
 
+.checklist-shell .severity {
+  scroll-margin-bottom: 6.5rem;
+}
+
 .completer {
   position: sticky;
   bottom: 0;
@@ -656,13 +660,16 @@
   color: var(--color-muted);
   font: var(--type-small);
 }
-.flag-cta {
-  margin-top: var(--space-3) !important;
-  color: var(--color-ink) !important;
-  font: 700 14px/1.4 var(--font-sans) !important;
+.flag p.flag-cta {
+  margin-top: var(--space-3);
+  color: var(--color-ink);
+  font: 700 14px/1.4 var(--font-sans);
 }
-.flag-flag .flag-cta {
-  color: var(--color-flag) !important;
+.flag-flag p.flag-cta {
+  color: var(--color-flag);
+}
+.flag-warn p.flag-cta {
+  color: var(--color-ember);
 }
 
 .cash-buffer {
@@ -842,6 +849,14 @@
   background: color-mix(in srgb, var(--color-paper) 86%, transparent);
   backdrop-filter: blur(12px);
 }
+
+/* Keep focused/scrolled fields clear of sticky topbar (click/focus targets). */
+.checklist-shell .field,
+.checklist-shell .choice-field,
+.checklist-shell .severity,
+.checklist-shell .form-block-head {
+  scroll-margin-top: 5.5rem;
+}
 .topbar .ink-btn.ghost {
   min-height: 40px;
   padding-inline: var(--space-4);
@@ -863,6 +878,7 @@
 .result-shell,
 .checklist-shell {
   padding-top: var(--space-2);
+  padding-bottom: 6.5rem;
   animation: hero-rise var(--duration-layout) var(--ease-out) both;
 }
 

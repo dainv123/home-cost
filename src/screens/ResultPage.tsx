@@ -63,12 +63,12 @@ export function ResultPage({
             {t("result.label")}
           </h1>
           <EstimateRange p25={result.p25Vnd} p75={result.p75Vnd} />
-          <CashBufferHint buffer={buffer} />
           <ul className="result-chips" aria-label={t("result.summary")}>
             {chips.map((c) => (
               <li key={c}>{c}</li>
             ))}
           </ul>
+          <CashBufferHint buffer={buffer} />
           <div className="result-actions">
             <InkButton type="button" onClick={onCopy}>
               {t("share.copy")}
@@ -110,7 +110,7 @@ export function ResultPage({
             ) : null}
             {result.flags.legal ? (
               <FlagNotice
-                tone="note"
+                tone="warn"
                 title={t("flag.legal.title")}
                 body={t("flag.legal.body")}
                 cta={t("flag.legal.cta")}
@@ -119,9 +119,9 @@ export function ResultPage({
           </section>
         )}
 
-        <NextStepChoices />
-
+        {/* Trust (explain) before decision (next steps) — F04 then F06 */}
         <EstimateExplain result={result} answers={answers} />
+        <NextStepChoices />
       </main>
 
       <PageFooter text={t("result.disclaimer")} />
