@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Be Vietnam Pro", "Segoe UI", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
-  --color-void: #05070a;
-  --color-ink: #f4f1ea;
-  --color-mute: #9a958c;
-  --color-line: #2a2e35;
-  --color-panel: #0e1218;
-  --color-ember: #e8a54b;
-  --color-ember-ink: #140e06;
-  --color-alert: #ff6b6b;
-  --color-alert-wash: #2a1214;
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-paper: #f2efe8;
+  --color-ink: #1c2947;
+  --color-mute: #6b735f;
+  --color-line: #c9c4b8;
+  --color-panel: #fffdf8;
+  --color-ember: #b54a32;
+  --color-ember-ink: #fff8f0;
+  --color-alert: #9b1c28;
+  --color-alert-wash: #f3e4e6;
+  --color-star: #1c2947;
 }

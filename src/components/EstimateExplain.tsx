@@ -22,34 +22,27 @@ export function EstimateExplain({ result }: { result: EstimateResult }) {
     .slice(0, 5);
 
   return (
-    <section className="mt-10 border border-line bg-panel/80 p-5 md:p-6" aria-labelledby="why-number">
-      <p className="mb-3 font-mono text-[11px] tracking-[0.22em] text-mute uppercase">
-        III · {t("result.whyLabel")}
-      </p>
-      <h2 id="why-number" className="mb-3 text-lg font-semibold tracking-tight text-ink">
+    <section className="explain-panel" aria-labelledby="why-number">
+      <p className="meta-chip">III · {t("result.whyLabel")}</p>
+      <h2 id="why-number" className="explain-title">
         {t("result.whyTitle")}
       </h2>
-      <p className="mb-4 text-sm leading-relaxed text-mute">{t("result.whyBody")}</p>
-      <ul className="mb-5 space-y-2 text-sm text-mute">
-        <li>· {t("result.whyStep1")}</li>
-        <li>· {t("result.whyStep2")}</li>
-        <li>· {t("result.whyStep3")}</li>
+      <p className="muted explain-body">{t("result.whyBody")}</p>
+      <ul className="explain-steps">
+        <li>{t("result.whyStep1")}</li>
+        <li>{t("result.whyStep2")}</li>
+        <li>{t("result.whyStep3")}</li>
       </ul>
       {top.length > 0 ? (
         <>
-          <p className="mb-3 text-xs font-semibold tracking-wide text-mute uppercase">
-            {t("result.whyDrivers")}
-          </p>
-          <ul className="divide-y divide-line border border-line">
+          <p className="meta-chip">{t("result.whyDrivers")}</p>
+          <ul className="explain-drivers">
             {top.map((row) => (
-              <li
-                key={row.id}
-                className="flex items-baseline justify-between gap-4 px-3 py-2.5 font-mono text-sm"
-              >
-                <span className="text-ink/90">
+              <li key={row.id}>
+                <span>
                   #{row.id} {row.label}
                 </span>
-                <span className="shrink-0 text-mute">
+                <span className="font-mono">
                   {trieu(row.p25)}–{trieu(row.p75)}
                 </span>
               </li>
@@ -57,11 +50,9 @@ export function EstimateExplain({ result }: { result: EstimateResult }) {
           </ul>
         </>
       ) : (
-        <p className="text-sm text-mute">{t("result.whyEmpty")}</p>
+        <p className="muted">{t("result.whyEmpty")}</p>
       )}
-      {result.capped ? (
-        <p className="mt-4 text-sm text-ember">{t("result.whyCapped")}</p>
-      ) : null}
+      {result.capped ? <p className="explain-cap">{t("result.whyCapped")}</p> : null}
     </section>
   );
 }

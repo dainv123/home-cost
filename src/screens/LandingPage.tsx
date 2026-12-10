@@ -12,7 +12,7 @@ export function LandingPage({
   onStart: () => void;
 }) {
   return (
-    <div className="page landing min-h-screen bg-void text-ink">
+    <div className="page landing">
       <a className="skip" href="#main">
         {t("skip")}
       </a>
@@ -25,38 +25,37 @@ export function LandingPage({
 
       <section className="hero" aria-label={t("brand")}>
         <Atmosphere />
+        <p className="hero-ghost" aria-hidden="true">
+          point of light
+        </p>
         <div className="hero-inner">
-          <p className="mb-4 font-mono text-[11px] tracking-[0.22em] text-mute uppercase">
-            I · HN / HCM · 2026
-          </p>
+          <p className="meta-chip">I · First light · HN / HCM · 2026</p>
           <BrandMark size="hero" />
           <h1 id="main" className="display" tabIndex={-1}>
-            {t("landing.headline")}
+            Biết khoảng chi phí sửa{" "}
+            <em className="display-em">trước đặt cọc.</em>
           </h1>
           <p className="lede">{t("landing.subhead")}</p>
-          <InkButton type="button" onClick={onStart}>
-            {t("landing.cta")}
-          </InkButton>
+          <div className="cta-row">
+            <InkButton type="button" onClick={onStart}>
+              {t("landing.cta")}
+            </InkButton>
+            <p className="cta-note">Không email · Không SĐT · Không báo giá thợ</p>
+          </div>
         </div>
+        <p className="hero-coord">COALSACK · RA 21h 05m · DEC −30°</p>
       </section>
 
-      <section
-        className="relative z-10 border-t border-line bg-void px-6 py-16 md:px-10"
-        aria-label={t("brand.place")}
-      >
-        <div className="mx-auto max-w-[42rem]">
-          <p className="mb-6 font-mono text-[11px] tracking-[0.22em] text-mute uppercase">
-            II · Trust
-          </p>
-          <p className="text-lg leading-relaxed text-ink/90">{t("landing.trust")}</p>
-          <div className="my-8 h-px w-16 bg-ember" />
-          <p className="text-sm text-mute">{t("brand.place")}</p>
-          <p className="mt-4 text-sm leading-relaxed text-mute" aria-label="ví dụ">
+      <section className="trust-band" aria-label={t("brand.place")}>
+        <div className="trust-inner">
+          <p className="meta-chip">II · Trust passport</p>
+          <p className="trust-lead">{t("landing.trust")}</p>
+          <div className="ember-rule" />
+          <p className="muted">{t("brand.place")}</p>
+          <p className="muted sample" aria-label="ví dụ">
             {t("landing.sample")}
           </p>
-          <p className="mt-10 max-w-xl text-sm leading-relaxed text-mute/80">
-            {t("landing.footer")}
-          </p>
+          <p className="footer-copy">{t("landing.footer")}</p>
         </div>
       </section>
     </div>

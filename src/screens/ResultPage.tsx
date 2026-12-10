@@ -45,9 +45,7 @@ export function ResultPage({
       </div>
       <SectionRail />
       <main id="main" className="result-panel">
-        <p className="mb-2 font-mono text-[11px] tracking-[0.22em] text-mute uppercase">
-          II · Estimate
-        </p>
+        <p className="meta-chip">II · Estimate</p>
         <p className="group-h">{t("result.label")}</p>
         <div className="range-block">
           <EstimateRange p25={result.p25Vnd} p75={result.p75Vnd} />

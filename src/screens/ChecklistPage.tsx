@@ -58,9 +58,7 @@ export function ChecklistPage({
       </div>
       <SectionRail />
       <main id="main">
-        <p className="mb-2 font-mono text-[11px] tracking-[0.22em] text-mute uppercase">
-          I · Checklist
-        </p>
+        <p className="meta-chip">I · Checklist</p>
         <h1 className="title">{t("checklist.title")}</h1>
         {attempted && !isCompleter(answers) ? (
           <p className="field-error" role="alert">
