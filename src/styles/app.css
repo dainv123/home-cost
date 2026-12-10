@@ -514,7 +514,10 @@
 
 .footer {
   color: var(--color-muted);
-  font: var(--type-small);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
   margin-top: var(--space-10);
   max-width: 36rem;
 }
