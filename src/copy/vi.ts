@@ -101,6 +101,16 @@ export const vi = {
   "result.whyEmpty":
     "Không có hạng mục tiền nào ở mức nhẹ/nặng — khoảng gần 0 vì checklist gần như sạch.",
   "result.whyCapped": "Khoảng đã bị kẹp vì trước khi kẹp rộng hơn 2,5 lần.",
+  "result.whyCity": "Thành phố đơn giá",
+  "result.whyQty": "Khối lượng đầu vào",
+  "result.whyCoeffs": "Hệ số áp dụng",
+  "result.whyRef": "Nguồn / ref link",
+  "result.whyRefNote":
+    "Đơn giá lấy từ bảng chào thầu / báo giá cải tạo công khai trên web (thị trường 2026). Không phải báo giá thợ cho căn của bạn.",
+  "result.whyWork": "Hạng mục thi công (ước)",
+  "result.whyMaterials": "Vật liệu thường gặp",
+  "result.whyRate": "Đơn giá gốc × qty",
+  "result.whyRateUnit": "đ/đơn vị",
   "flag.structure.title": "Bắt buộc kiểm định kết cấu",
   "flag.structure.body":
     "Có hạng mục kết cấu mức nặng (#1–#3). Khoảng trên không gồm số gia cố bịa. Thuê kiểm định trước đặt cọc.",

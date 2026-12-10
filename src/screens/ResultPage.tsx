@@ -67,7 +67,7 @@ export function ResultPage({
             <FlagNotice tone="note" title={t("flag.legal.title")} body={t("flag.legal.body")} />
           ) : null}
         </div>
-        <EstimateExplain result={result} />
+        <EstimateExplain result={result} answers={answers} />
         <div className="result-actions">
           <InkButton type="button" onClick={onCopy}>
             {t("share.copy")}
