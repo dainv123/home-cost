@@ -1,5 +1,6 @@
 import { DISTRICTS } from "../data/catalog";
 import { BrandMark } from "../components/BrandMark";
+import { EstimateExplain } from "../components/EstimateExplain";
 import { EstimateRange } from "../components/EstimateRange";
 import { FlagNotice } from "../components/FlagNotice";
 import { InkButton } from "../components/InkButton";
@@ -44,6 +45,9 @@ export function ResultPage({
       </div>
       <SectionRail />
       <main id="main" className="result-panel">
+        <p className="mb-2 font-mono text-[11px] tracking-[0.22em] text-mute uppercase">
+          II · Estimate
+        </p>
         <p className="group-h">{t("result.label")}</p>
         <div className="range-block">
           <EstimateRange p25={result.p25Vnd} p75={result.p75Vnd} />
@@ -65,8 +69,9 @@ export function ResultPage({
             <FlagNotice title={t("flag.legal.title")} body={t("flag.legal.body")} />
           ) : null}
         </div>
+        <EstimateExplain result={result} />
         <div className="result-actions">
-          <InkButton type="button" variant="secondary" onClick={onCopy}>
+          <InkButton type="button" onClick={onCopy}>
             {t("share.copy")}
           </InkButton>
           {copied ? (

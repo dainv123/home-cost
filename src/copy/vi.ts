@@ -7,7 +7,7 @@ export const vi = {
   "landing.trust": "Không báo giá thợ. Không thay kiểm định. Không thu email hay số điện thoại.",
   "landing.cta": "Bắt đầu checklist miễn phí",
   "landing.sample":
-    "Ví dụ (số giả): 72 m² Cầu Giấy — ước 82–156 triệu đồng. Cờ đỏ nếu nứt/lún nặng.",
+    "Ví dụ minh họa (không phải kết quả máy tính): 72 m² Cầu Giấy có thể khoảng 82–156 triệu nếu nhiều hạng mục nhẹ–nặng. Số thật chỉ hiện sau checklist.",
   "landing.footer":
     "Tham khảo thị trường 2026. Sai số lớn. Không cam kết thi công. Không thu địa chỉ căn, CCCD, ảnh nhà.",
   "share.linkBroken":
@@ -90,6 +90,17 @@ export const vi = {
   "result.unit": "triệu đồng",
   "result.edit": "Sửa checklist",
   "result.source": "Nguồn",
+  "result.whyLabel": "Cách ra số",
+  "result.whyTitle": "Vì sao ra khoảng này?",
+  "result.whyBody":
+    "Máy cộng từng hạng mục bạn đánh nhẹ/nặng: (diện tích hoặc WC) × đơn giá HN/HCM đã trích dẫn × hệ số mức độ × hệ số năm/hẻm/tầng. Các khoảng hạng mục được gộp bằng RMS (không cộng max), rồi kẹp tỉ lệ ≤ 2,5 nếu quá rộng. Không dùng AI.",
+  "result.whyStep1": "Chỉ mục có tiền và mức nhẹ/nặng mới vào tổng.",
+  "result.whyStep2": "Pháp lý (#24–#25) không cộng tiền — chỉ bật cờ nhắc.",
+  "result.whyStep3": "Nguồn đơn giá: link trích dẫn dưới đây, theo thành phố bạn chọn.",
+  "result.whyDrivers": "Hạng mục đóng góp lớn nhất",
+  "result.whyEmpty":
+    "Không có hạng mục tiền nào ở mức nhẹ/nặng — khoảng gần 0 vì checklist gần như sạch.",
+  "result.whyCapped": "Khoảng đã bị kẹp vì trước khi kẹp rộng hơn 2,5 lần.",
   "flag.structure.title": "Bắt buộc kiểm định kết cấu",
   "flag.structure.body":
     "Có hạng mục kết cấu mức nặng (#1–#3). Khoảng trên không gồm số gia cố bịa. Thuê kiểm định trước đặt cọc.",

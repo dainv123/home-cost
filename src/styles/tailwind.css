@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", "Segoe UI", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
+  --color-void: #05070a;
+  --color-ink: #f4f1ea;
+  --color-mute: #9a958c;
+  --color-line: #2a2e35;
+  --color-panel: #0e1218;
+  --color-ember: #e8a54b;
+  --color-ember-ink: #140e06;
+  --color-alert: #ff6b6b;
+  --color-alert-wash: #2a1214;
+}
