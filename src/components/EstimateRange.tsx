@@ -37,7 +37,9 @@ export function EstimateRange({ p25, p75 }: { p25: number; p75: number }) {
 
   return (
     <p className="range" aria-live="polite">
-      {trieu(shown.p25)} – {trieu(shown.p75)}
+      <span className="range-nums">
+        {trieu(shown.p25)} — {trieu(shown.p75)}
+      </span>
       <span className="unit">{t("result.unit")}</span>
     </p>
   );

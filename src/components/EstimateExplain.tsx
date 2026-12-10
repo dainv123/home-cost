@@ -48,9 +48,11 @@ function yearFactor(year: number | "empty"): number {
 export function EstimateExplain({
   result,
   answers,
+  filterQuery = "",
 }: {
   result: EstimateResult;
   answers: Answers;
+  filterQuery?: string;
 }) {
   const city = (answers.city || "hn") as City;
   const cityLabel = city === "hcm" ? t("meta.city.hcm") : t("meta.city.hn");
@@ -62,6 +64,8 @@ export function EstimateExplain({
   const yf = yearFactor(year);
   const alley =
     answers.houseType === "townhouse" && answers.alleyUnder3m ? 1.08 : 1;
+
+  const needle = filterQuery.trim().toLowerCase();
 
   const drivers = [...result.lines]
     .map((line) => {
@@ -96,12 +100,29 @@ export function EstimateExplain({
       };
     })
     .sort((a, b) => b.mid - a.mid)
-    .slice(0, 8);
+    .slice(0, 8)
+    .filter((row) => {
+      if (!needle) return true;
+      const hay = [
+        row.label,
+        row.id,
+        row.scope?.work ?? "",
+        row.scope?.materials ?? "",
+        cite,
+        hostLabel(cite),
+      ]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(needle);
+    });
 
   return (
-    <details className="explain-panel" open={drivers.length <= 3}>
+    <details
+      key={needle || "all"}
+      className="explain-panel lumina-why"
+      open={needle ? true : undefined}
+    >
       <summary className="explain-summary">
-        <span className="meta-chip">III · {t("result.whyLabel")}</span>
         <span className="explain-summary-title">{t("result.whyTitle")}</span>
         <span className="explain-summary-hint muted">{t("result.whyToggle")}</span>
       </summary>
@@ -197,6 +218,8 @@ export function EstimateExplain({
               ))}
             </ul>
           </>
+        ) : needle ? (
+          <p className="muted">{t("result.whyEmptyFilter")}</p>
         ) : (
           <p className="muted">{t("result.whyEmpty")}</p>
         )}
