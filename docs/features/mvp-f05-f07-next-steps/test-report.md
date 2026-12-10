@@ -5,7 +5,7 @@
 
 | Layer | Result |
 |-------|--------|
-| unit (`vitest run`) | PASS — 24 tests (4 files) |
+| unit (`vitest run`) | PASS — 26 tests (4 files) |
 | typecheck | PASS |
 | build | PASS |
 | wrangler deploy --dry-run | PASS |
