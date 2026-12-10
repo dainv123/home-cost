@@ -39,7 +39,7 @@ Public browser page: FTHB HN/HCM pre-purchase repair range. This git root is the
 
 ## Tests
 
-- FE: `src/engine/*.test.ts`
+- FE: `src/**/*.test.ts` (engine + copy contracts)
 - Layers: unit (vitest), build (vite)
 
 ## UI

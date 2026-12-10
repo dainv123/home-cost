@@ -584,6 +584,10 @@
   margin: calc(var(--space-2) * -1) 0 var(--space-4);
 }
 
+.checklist-shell .severity {
+  scroll-margin-bottom: 6.5rem;
+}
+
 .completer {
   position: sticky;
   bottom: 0;
@@ -659,6 +663,96 @@
 }
 .flag p {
   margin: 0;
+  color: var(--color-muted);
+  font: var(--type-small);
+}
+.flag p.flag-cta {
+  margin-top: var(--space-3);
+  color: var(--color-ink);
+  font: 700 14px/1.4 var(--font-sans);
+}
+.flag-flag p.flag-cta {
+  color: var(--color-flag);
+}
+.flag-warn p.flag-cta {
+  color: var(--color-ember);
+}
+
+.cash-buffer {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-4) 0 0;
+  border-top: 1px dashed var(--color-rule);
+}
+.cash-buffer-title {
+  margin: 0 0 var(--space-2);
+  font: 600 13px/1.3 var(--font-sans);
+  color: var(--color-muted);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.cash-buffer-range {
+  margin: 0 0 var(--space-2);
+  font: 700 clamp(1.25rem, 2.5vw, 1.6rem) / 1.2 var(--font-display, var(--font-sans));
+  color: var(--color-ink);
+}
+.cash-buffer-range .unit {
+  margin-left: 0.35em;
+  font: 500 0.55em/1 var(--font-sans);
+  color: var(--color-muted);
+  vertical-align: middle;
+}
+.cash-buffer-note {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--color-muted);
+  font: var(--type-small);
+}
+
+.next-steps {
+  margin: var(--space-6) 0;
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
+}
+.next-steps-title {
+  margin: 0 0 var(--space-2);
+  font: 700 1.05rem/1.3 var(--font-sans);
+  color: var(--color-ink);
+}
+.next-steps-hint {
+  margin: 0 0 var(--space-4);
+  color: var(--color-muted);
+  font: var(--type-small);
+}
+.next-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.next-step-btn {
+  appearance: none;
+  text-align: left;
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-rule);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: 500 15px/1.35 var(--font-sans);
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out);
+}
+.next-step-btn:hover,
+.next-step-btn:focus-visible {
+  border-color: var(--color-ink);
+  outline: none;
+}
+.next-step-btn.on {
+  border-color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-ink) 6%, var(--color-surface));
+  font-weight: 700;
+}
+.next-steps-ack {
+  margin: var(--space-4) 0 0;
   color: var(--color-muted);
   font: var(--type-small);
 }
@@ -761,6 +855,14 @@
   background: color-mix(in srgb, var(--color-paper) 86%, transparent);
   backdrop-filter: blur(12px);
 }
+
+/* Keep focused/scrolled fields clear of sticky topbar (click/focus targets). */
+.checklist-shell .field,
+.checklist-shell .choice-field,
+.checklist-shell .severity,
+.checklist-shell .form-block-head {
+  scroll-margin-top: 5.5rem;
+}
 .topbar .ink-btn.ghost {
   min-height: 40px;
   padding-inline: var(--space-4);
@@ -782,6 +884,7 @@
 .result-shell,
 .checklist-shell {
   padding-top: var(--space-2);
+  padding-bottom: 6.5rem;
   animation: hero-rise var(--duration-layout) var(--ease-out) both;
 }
 
