@@ -544,16 +544,11 @@
   animation: row-in 380ms var(--ease-out) both;
 }
 .severity.is-pending {
-  background: color-mix(in srgb, var(--color-ember) 7%, var(--color-surface));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ember) 22%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 92%, var(--color-ink));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-rule) 90%, var(--color-ink));
 }
 .severity.is-answered {
   background: transparent;
-}
-.severity-need {
-  margin: var(--space-1) 0 0;
-  font: 600 12px/1.3 var(--font-sans);
-  color: var(--color-ember);
 }
 .sev-seg .sev-none.on {
   background: color-mix(in srgb, var(--color-muted) 35%, var(--color-surface));
@@ -1288,6 +1283,163 @@
   font: var(--type-small);
 }
 
+/* —— UX v2: stepped checklist + calmer result —— */
+.ux-shell {
+  padding-bottom: 7.5rem;
+}
+.ux-progress {
+  position: sticky;
+  top: 64px;
+  z-index: 2;
+  margin: 0 calc(var(--space-6) * -1) var(--space-5);
+  padding: var(--space-4) var(--space-6) var(--space-3);
+  background: color-mix(in srgb, var(--color-paper) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 65%, transparent);
+}
+.ux-progress-steps {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.ux-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-rule);
+}
+.ux-dot.on {
+  background: var(--color-ember);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-ember) 18%, transparent);
+}
+.ux-dot.done {
+  background: var(--color-ink);
+}
+.ux-progress-line {
+  flex: 1;
+  height: 2px;
+  background: var(--color-rule);
+}
+.ux-progress-copy {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  align-items: baseline;
+  margin-bottom: var(--space-2);
+}
+.ux-progress-title {
+  margin: 0;
+  font: 600 14px/1.35 var(--font-sans);
+  color: var(--color-ink);
+}
+.ux-progress-sub {
+  margin: 0;
+  font: var(--type-small);
+  text-align: right;
+}
+.ux-panel {
+  max-width: 40rem;
+}
+.ux-h1 {
+  margin: 0 0 var(--space-2);
+  font: 500 clamp(1.75rem, 4vw, 2.25rem) / 1.15 var(--font-display);
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+}
+.ux-lede {
+  margin: 0 0 var(--space-5);
+  max-width: 34rem;
+}
+.ux-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+.ux-text-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--color-ember);
+  font: 600 14px/1.3 var(--font-sans);
+  cursor: pointer;
+  padding: var(--space-2) 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ux-text-btn:hover {
+  color: var(--color-ink);
+}
+.ux-severity-list {
+  display: grid;
+  gap: var(--space-2);
+}
+.ux-severity-list .severity {
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: 12px;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-rule) 85%, transparent);
+}
+.ux-severity-list .severity.is-pending {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-ember) 45%, var(--color-rule));
+}
+.ux-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  margin: 0 calc(var(--space-6) * -1);
+  padding: var(--space-4) var(--space-6);
+  background: color-mix(in srgb, var(--color-paper) 94%, transparent);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--color-rule);
+  display: flex;
+  justify-content: flex-end;
+}
+.ux-footer-row {
+  display: flex;
+  width: 100%;
+  gap: var(--space-3);
+  justify-content: space-between;
+  align-items: center;
+}
+.ux-footer .ink-btn {
+  min-width: 9.5rem;
+}
+.ux-result-hero {
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 70%, transparent);
+}
+.ux-result-note {
+  margin: var(--space-3) 0 var(--space-4);
+}
+.ux-flags {
+  margin-top: 0;
+}
+.ux-share {
+  margin: var(--space-5) 0 var(--space-6);
+}
+.ux-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+.ux-shell .next-steps {
+  margin-top: 0;
+}
+.ux-shell .cash-buffer {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+}
+.ux-shell .progress-sticky,
+.ux-shell .completer {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .atmosphere-astro {
     opacity: 0.28;
@@ -1296,6 +1448,20 @@
   }
   .hero-coord {
     display: none;
+  }
+  .ux-footer-row {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .ux-footer .ink-btn {
+    width: 100%;
+  }
+  .ux-progress-copy {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ux-progress-sub {
+    text-align: left;
   }
 }
 

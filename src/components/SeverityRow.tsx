@@ -22,9 +22,8 @@ export function SeverityRow({
       <div className="severity-copy">
         <span className="severity-label">{label}</span>
         {legal ? <div className="muted legal-note">{t("legal.note")}</div> : null}
-        {!answered ? <p className="severity-need">{t("severity.need")}</p> : null}
       </div>
-      <div className="seg sev-seg" role="radiogroup" aria-label={label}>
+      <div className="seg sev-seg" role="radiogroup" aria-label={label} aria-required={!answered}>
         {SEVS.map((s) => (
           <label
             key={s}

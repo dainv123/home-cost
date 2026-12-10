@@ -40,8 +40,6 @@ export function ResultPage({
     answers.areaM2 ? `${answers.areaM2} ${t("meta.area.suffix")}` : null,
     district,
     cityLabel,
-    answers.wcCount ? `${answers.wcCount} WC` : null,
-    answers.yearBuilt || null,
   ].filter(Boolean) as string[];
 
   const buffer = cashBufferHint(result.p25Vnd, result.p75Vnd);
@@ -56,27 +54,23 @@ export function ResultPage({
         </InkButton>
       </header>
 
-      <main id="main" className="result-shell">
-        <section className="result-hero" aria-labelledby="range-heading">
-          <p className="step-kicker">{t("result.kicker")}</p>
-          <h1 id="range-heading" className="result-title">
+      <main id="main" className="result-shell ux-shell">
+        <section className="ux-result-hero" aria-labelledby="range-heading">
+          <h1 id="range-heading" className="ux-h1">
             {t("result.heading")}
           </h1>
-          <p className="result-lede muted">{t("result.lede")}</p>
-
           <EstimateRange p25={result.p25Vnd} p75={result.p75Vnd} />
-
+          <p className="ux-result-note muted">{t("result.lede")}</p>
           <ul className="result-chips" aria-label={t("result.summary")}>
             {chips.map((c) => (
               <li key={c}>{c}</li>
             ))}
           </ul>
-
           <CashBufferHint buffer={buffer} />
         </section>
 
         {hasFlags ? (
-          <section className="flag-stack" aria-label={t("result.flags")}>
+          <section className="flag-stack ux-flags" aria-label={t("result.flags")}>
             {result.flags.structural ? (
               <FlagNotice
                 title={t("flag.structure.title")}
@@ -100,16 +94,14 @@ export function ResultPage({
 
         <NextStepChoices />
 
-        <section className="share-panel" aria-label={t("share.copy")}>
-          <h2 className="share-panel-title">{t("share.panelTitle")}</h2>
-          <p className="muted share-panel-hint">{t("share.panelHint")}</p>
-          <div className="result-actions">
-            <InkButton type="button" onClick={onCopy}>
+        <section className="ux-share" aria-label={t("share.copy")}>
+          <div className="ux-share-row">
+            <InkButton type="button" variant="secondary" onClick={onCopy}>
               {t("share.copy")}
             </InkButton>
-            <InkButton type="button" variant="ghost" onClick={onEdit}>
+            <button type="button" className="ux-text-btn" onClick={onEdit}>
               {t("result.edit")}
-            </InkButton>
+            </button>
           </div>
           {copied ? (
             <p className="share-ok" aria-live="polite">
