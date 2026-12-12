@@ -133,14 +133,16 @@ export function ContextPage({
         </div>
 
         {answers.houseType === "townhouse" ? (
-          <label className="row" style={{ gap: 12, minHeight: 44 }}>
+          <label className="check-row" htmlFor="alley-narrow">
             <input
+              id="alley-narrow"
               type="checkbox"
               checked={answers.alleyUnder3m}
               onChange={(e) => onChange({ ...answers, alleyUnder3m: e.target.checked })}
-              style={{ width: 20, height: 20 }}
             />
-            <span>Hẻm hẹp hơn 3 m (có thể làm chi phí vận chuyển cao hơn)</span>
+            <span className="check-label">
+              Hẻm hẹp hơn 3 m (có thể làm chi phí vận chuyển cao hơn)
+            </span>
           </label>
         ) : null}
       </div>
