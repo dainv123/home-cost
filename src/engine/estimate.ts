@@ -8,14 +8,8 @@ import {
   type ItemId,
   type Severity,
 } from "../data/catalog";
-import {
-  accessCoeff,
-  cityLabel,
-  districtLabel,
-  isProxyCity,
-  PROXY_WIDEN,
-  rateCityFor,
-} from "../data/locations";
+import { accessCoeff, cityLabel, districtLabel } from "../data/locations";
+import type { City } from "../data/catalog";
 import {
   parseArea,
   parseFloor,
@@ -32,10 +26,8 @@ export type Confidence = "low" | "medium" | "high";
 
 export type LocationEffect = {
   rateCityLabel: string;
-  proxy: boolean;
   accessLabel: string;
   accessFactor: number;
-  widenApplied: boolean;
   notes: string[];
 };
 
@@ -99,13 +91,13 @@ function accessLabel(answers: Answers): string {
     case "easy":
       return "Dễ tiếp cận";
     case "alley":
-      return "Hẻm hẹp / khó xe (+~10% Assumption trong dải 8–15%)";
+      return "Hẻm hẹp / khó xe (ước tăng khoảng 10%)";
     case "restricted":
-      return "Hạn chế giờ xe / nội quy (+~6% Assumption)";
+      return "Hạn chế giờ xe / nội quy (ước tăng khoảng 6%)";
     case "unknown":
       return "Chưa rõ điều kiện tiếp cận";
     case "":
-      return "—";
+      return "Chưa chọn";
     default: {
       const _n: never = answers.access;
       return _n;
@@ -114,8 +106,7 @@ function accessLabel(answers: Answers): string {
 }
 
 export function estimate(answers: Answers): EstimateResult {
-  const rateCity = rateCityFor(answers.city);
-  const proxy = isProxyCity(answers.city);
+  const rateCity = (answers.city === "hn" || answers.city === "hcm" ? answers.city : "hcm") as City;
   const aCoeff = accessCoeff(answers.access);
   const y = parseYear(answers.yearBuilt) ?? "empty";
   const lines: LineRange[] = [];
@@ -179,15 +170,6 @@ export function estimate(answers: Answers): EstimateResult {
   let p75 = mid + halfRms;
   if (p25 < 0) p25 = 0;
 
-  let widenApplied = false;
-  if (proxy) {
-    const m = (p25 + p75) / 2 || mid;
-    p25 = Math.max(0, p25 * (1 - PROXY_WIDEN));
-    p75 = p75 * (1 + PROXY_WIDEN);
-    if (p25 === 0 && m > 0) p25 = m * (1 - PROXY_WIDEN);
-    widenApplied = true;
-  }
-
   const ratioBeforeCap = p25 > 0 ? p75 / p25 : 0;
   let capped = false;
   if (p25 > 0 && p75 / p25 > CAP_RATIO) {
@@ -210,7 +192,7 @@ export function estimate(answers: Answers): EstimateResult {
   }).length;
   const pct = visibleCount === 0 ? 0 : Math.round((answered / visibleCount) * 100);
   let confidence: Confidence = "medium";
-  if (pct < 80 || skipCount >= 3 || structural || proxy || answers.access === "unknown") {
+  if (pct < 80 || skipCount >= 3 || structural || answers.access === "unknown") {
     confidence = "low";
   } else if (pct >= 95 && skipCount === 0 && !structural) {
     confidence = "high";
@@ -220,16 +202,11 @@ export function estimate(answers: Answers): EstimateResult {
   const dLabel = districtLabel(answers.city, answers.districtId);
   if (dLabel) {
     notes.push(
-      `Khu vực bạn chọn: ${dLabel}. Không áp hệ số giá theo quận (chưa có bảng đơn giá độc lập).`,
+      `Khu vực bạn chọn: ${dLabel}. Ước tính không đổi giá theo từng quận — chủ yếu theo thành phố và điều kiện vào nhà.`,
     );
   }
   if (aCoeff !== 1) {
-    notes.push(`Đã nhân hệ số tiếp cận ×${aCoeff} theo điều kiện bạn chọn.`);
-  }
-  if (proxy) {
-    notes.push(
-      `${cityLabel(answers.city)} chưa có bảng đơn giá đã dẫn nguồn — đang dùng proxy ${rateCity === "hn" ? "Hà Nội" : "TP.HCM"} và nới khoảng (Assumption).`,
-    );
+    notes.push(`Đã điều chỉnh nhẹ theo điều kiện tiếp cận bạn chọn (×${aCoeff.toLocaleString("vi-VN")}).`);
   }
 
   return {
@@ -241,7 +218,7 @@ export function estimate(answers: Answers): EstimateResult {
     confidence,
     flags: {
       structural,
-      uncertain: skipCount > 0 || pct < 100 || proxy || answers.access === "unknown",
+      uncertain: skipCount > 0 || pct < 100 || answers.access === "unknown",
       legal: true,
     },
     lines,
@@ -249,11 +226,9 @@ export function estimate(answers: Answers): EstimateResult {
     usedMaintenanceBuffer,
     proInspectIds,
     location: {
-      rateCityLabel: rateCity === "hn" ? "Hà Nội" : "TP.HCM",
-      proxy,
+      rateCityLabel: cityLabel(rateCity),
       accessLabel: accessLabel(answers),
       accessFactor: aCoeff,
-      widenApplied,
       notes,
     },
   };
@@ -261,6 +236,11 @@ export function estimate(answers: Answers): EstimateResult {
 
 export function formatTrieu(vnd: number): string {
   const tr = vnd / 1_000_000;
-  if (tr < 10) return tr.toFixed(1).replace(/\.0$/, "");
-  return String(Math.round(tr));
+  if (tr < 10) {
+    return tr.toLocaleString("vi-VN", {
+      maximumFractionDigits: 1,
+      minimumFractionDigits: 0,
+    });
+  }
+  return Math.round(tr).toLocaleString("vi-VN");
 }

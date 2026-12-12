@@ -12,8 +12,6 @@ import {
 } from "../engine/situation";
 import { track } from "../analytics/track";
 
-const CONF_LABEL = { low: "Thấp", medium: "Trung bình", high: "Cao" } as const;
-
 const PROMPTS = [
   "Mang số này hỏi thợ khảo sát",
   "Dùng để thương lượng nhẹ với chủ/MG",
@@ -109,13 +107,12 @@ export function ResultPage({
           {formatTrieu(result.p25Vnd)} – {formatTrieu(result.p75Vnd)} triệu đồng
         </p>
         <div className="row">
-          <span className="pill">Độ tin cậy: {CONF_LABEL[result.confidence]}</span>
           {result.flags.structural ? <span className="pill">Nên khảo sát kỹ</span> : null}
+          <span className="pill">Tham khảo · {result.location.rateCityLabel}</span>
         </div>
         <p className="assumptions">
-          Không phải báo giá thợ. Khoảng thấp–cao theo đơn giá web đã dẫn nguồn ({result.location.rateCityLabel}
-          {result.location.proxy ? ", proxy" : ""}), mức độ bạn chọn, và giả định vật tư trung bình. Chưa gồm nội thất
-          cao cấp hay phá dỡ nặng nếu bạn không đánh dấu.
+          Đây là ước tính, giá thực tế tùy thợ và vật tư. Khoảng theo mức bạn chọn trên checklist và đơn giá tham khảo
+          tại {result.location.rateCityLabel}. Chưa gồm nội thất cao cấp hay phá dỡ nặng nếu bạn không đánh dấu.
         </p>
       </div>
 
@@ -239,11 +236,12 @@ export function ResultPage({
           <summary>Vì sao ra khoảng này?</summary>
           <div className="stack" style={{ marginTop: 10 }}>
             <p className="muted" style={{ margin: 0 }}>
-              Cộng các hạng mục bạn chọn Nhẹ/Nặng nhân đơn giá P25–P75 theo bảng {result.location.rateCityLabel}; có hệ số
-              năm xây / tiếp cận / tầng cao khi có. Không nhân hệ số theo quận. Trần tỉ lệ khoảng tối đa ~2,5 lần.
+              Cộng các hạng mục bạn chọn Nhẹ/Nặng theo đơn giá tham khảo tại {result.location.rateCityLabel}; có điều chỉnh
+              nhẹ theo năm xây, tiếp cận và tầng cao khi có. Không đổi giá theo từng quận. Khoảng có thể bị giới hạn để
+              tránh chênh quá rộng.
             </p>
             <a href={result.citationUrl} target="_blank" rel="noreferrer">
-              Xem nguồn đơn giá tham khảo
+              Xem bảng đơn giá tham khảo trên web
             </a>
             <ul className="muted" style={{ paddingLeft: 18, margin: 0 }}>
               {result.lines.slice(0, 8).map((l) => (
@@ -315,7 +313,7 @@ export function ResultPage({
       </div>
 
       <p className="footer-note">
-        Ước thị trường / chào thầu web — sai số lớn. Không cam kết thi công.
+        Đây là ước tính tham khảo — giá thực tế tùy thợ và vật tư. Không cam kết thi công.
       </p>
 
       {quoteOpen ? (

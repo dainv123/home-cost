@@ -58,7 +58,7 @@ Không phải báo giá thợ · Không thay kiểm sổ
 ### S1 — Context
 
 **User goal:** Enter only what changes the estimate + optional buyer situation.  
-**Required info:** `city` (HN|HCM|Đà Nẵng|Hải Phòng|Cần Thơ|khác), `houseType`, `areaM2`, `access` (easy|alley|restricted|unknown); for HN/HCM also `districtId` (label only — **no district price table**).  
+**Required info:** `city` (HN|HCM only — cities without cited rates are omitted), `houseType`, `areaM2`, `access` (easy|alley|restricted|unknown); also `districtId` (label only — **no district price table**).  
 **Optional — Hoàn cảnh (max 4, skippable):** purpose (ở/thuê/bán lại), budget band, timeline, deal stage (còn thương lượng / đã cọc / chưa quyết).  
 **Primary:** `Tiếp tục` → S2.  
 **Secondary:** Back to S0.  
@@ -67,8 +67,8 @@ Không phải báo giá thợ · Không thay kiểm sổ
 
 ```
 Bước 1/2 · Nhà đang xem
-○ HN ○ HCM ○ Đà Nẵng ○ Hải Phòng ○ Cần Thơ ○ Khác
-( nếu HN/HCM ) Quận/khu vực gần đúng…
+○ Hà Nội ○ TP.HCM
+Quận/khu vực gần đúng…
 Vị trí có làm khó vận chuyển / giờ thi công?
 ○ Dễ ○ Hẻm hẹp ○ Hạn chế giờ/nội quy ○ Chưa rõ
 ○ Nhà phố/thổ cư   ○ Chung cư
@@ -113,7 +113,8 @@ Nhóm 2/4 · Điện & nước
 **Interactions:**
 - One question row = icon + label + 4 mutually exclusive choices.  
 - **Cách chấm** (toggle, default collapsed): shows observable criteria for Ổn / Nhẹ / Nặng / Chưa rõ + “nên nhờ thợ/kỹ sư” threshold.  
-- Criteria prefer measurable cues (mm crack width, dry vs damp stain, area, recurrence after rain). Research-backed themes cited; numeric thresholds marked **Assumption** when not in `docs/research`.  
+- Criteria prefer measurable cues (mm crack width, dry vs damp stain, area, recurrence after rain). **Product UI** shows buyer-facing criteria only — no research paths, Assumption labels, or decision ids (those stay in `docs/research`).  
+
 - “Không rõ” counts toward completion as answered for completer math (**Decision** — treats honesty better than forcing fake OK).  
 - Completer = ≥80% items have a choice including skip.  
 - Soft modal if tapping result early: “Thiếu N hạng mục — tiếp tục hoặc xem tạm (độ tin cậy thấp).” Default prefer continue.

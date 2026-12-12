@@ -45,15 +45,15 @@
 
 1. **Keep cited unit rates at city level** (HN / HCMC only in catalog).  
 2. **Do not invent Quận 1 vs Thủ Đức coefficients.**  
-3. **Ask access conditions** (hẻm hẹp / hạn chế xe–giờ / dễ tiếp cận) and apply a **small access factor** only where mechanism is evidenced (alley / restricted logistics), labeled Assumption when the exact % is ours.  
-4. **Other cities** (Đà Nẵng, Hải Phòng, Cần Thơ, khác): no cited item rates → **proxy** nearest catalog city + **widen** the range + clear UI copy.  
+3. **Ask access conditions** (hẻm hẹp / hạn chế xe–giờ / dễ tiếp cận) and apply a **small access factor** only where mechanism is evidenced (alley / restricted logistics). Exact % stays an internal Assumption in docs — product UI uses plain buyer wording (e.g. “ước tăng khoảng 10%”), not “Assumption”.  
+4. **Other cities** (Đà Nẵng, Hải Phòng, Cần Thơ, khác): **omitted from the product city picker** until cited unit-rate tables exist (no proxy / widen path in the shipped app).  
 5. District/area picker is for **context + defaulting access hints**, not a silent price table.
 
 ## Assumptions (explicit)
 
 - Access factor for narrow alley ≈ **1.10** on item money lines (within published 8–15% / 10–20% bands; prior app used 1.08).  
 - Restricted truck hours / central logistics ≈ **1.06** (**Assumption** — direction from contractor Q1 writeups, magnitude not independently measured).  
-- Proxy cities widen P25↓ / P75↑ by **12%** each side (**Assumption**) when using HN/HCM rates without local citations.
+- ~~Proxy cities widen P25↓ / P75↑ by 12%~~ — **removed from product** (cities without data are not offered).
 
 ## Answer to “Giá sửa ở Quận 1 có khác Thủ Đức?”
 

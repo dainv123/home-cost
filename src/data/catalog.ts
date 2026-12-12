@@ -1,9 +1,8 @@
 /** Unit rates reused from pre-removal catalog (cited URLs). Not invented. */
 
 export type HouseType = "apartment" | "townhouse";
-/** UI location city. Unit rates only exist for hn/hcm (RateCity). */
-export type City = "hn" | "hcm" | "dn" | "hp" | "ct" | "other";
-export type RateCity = "hn" | "hcm";
+/** Cities with cited unit-rate tables only. */
+export type City = "hn" | "hcm";
 /** User-facing severity. `skip` = Không rõ (counts as answered). Hidden items use engine `na`. */
 export type Severity = "none" | "light" | "heavy" | "skip" | "na";
 export type QtyKind = "area" | "wc" | "none";
@@ -48,7 +47,7 @@ export type CatalogItem = {
   money: boolean;
   hideIfApartment?: boolean;
   structuralFlag?: boolean;
-  rates: Record<RateCity, CityRate>;
+  rates: Record<City, CityRate>;
 };
 
 const hnCrack: CityRate = { p25: 350_000, p75: 450_000 };

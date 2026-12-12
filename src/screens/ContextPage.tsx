@@ -5,7 +5,7 @@ import {
   ACCESS_OPTIONS,
   CITY_OPTIONS,
   DISTRICTS,
-  isProxyCity,
+  isSupportedCity,
   type AccessKind,
 } from "../data/locations";
 
@@ -25,17 +25,15 @@ export function ContextPage({
   const errors = metadataErrors(answers);
   const areaNum = Number(String(answers.areaM2).replace(",", "."));
   const areaWarn = Number.isFinite(areaNum) && ((areaNum > 0 && areaNum < 10) || areaNum > 500);
-  const districts =
-    answers.city === "hn" || answers.city === "hcm" ? DISTRICTS[answers.city] : [];
+  const districts = isSupportedCity(answers.city) ? DISTRICTS[answers.city] : [];
 
   function setCity(city: City) {
-    const next: Answers = {
+    onChange({
       ...answers,
       city,
       districtId: "",
       access: answers.access,
-    };
-    onChange(next);
+    });
   }
 
   function setDistrict(districtId: string) {
@@ -59,16 +57,16 @@ export function ContextPage({
       <h1 className="display" style={{ fontSize: "1.55rem" }}>
         Thông tin căn
       </h1>
-      <p className="lede">Chọn chỗ ở và điều kiện tiếp cận — rồi tới kiểm tra nhanh.</p>
+      <p className="lede">Chọn nơi ở và điều kiện vào nhà — rồi tới kiểm tra nhanh.</p>
       <p className="muted" style={{ marginTop: -8 }}>
-        Đơn giá gốc chỉ có HN / TP.HCM (đã dẫn nguồn). Quận không gắn hệ số giá riêng; Đà Nẵng / Hải Phòng /
-        Cần Thơ / khác dùng proxy + nới khoảng (Assumption).
+        Hiện có bảng đơn giá tham khảo cho Hà Nội và TP.HCM. Quận chỉ giúp hiểu điều kiện thi công, không đổi bảng giá
+        theo từng quận.
       </p>
 
       <div className="card stack">
         <div>
           <p id="city-label" style={{ fontWeight: 650, margin: "0 0 8px" }}>
-            Thành phố / khu vực
+            Thành phố
           </p>
           <div
             id="city-group"
@@ -93,11 +91,6 @@ export function ContextPage({
           {attempted && errors.city ? (
             <p id="city-err" className="err" role="alert">
               {errors.city}
-            </p>
-          ) : null}
-          {isProxyCity(answers.city) ? (
-            <p className="muted" style={{ marginTop: 8 }}>
-              Khu vực này chưa có bảng đơn giá đã dẫn nguồn — sẽ dùng proxy HN/HCM và nới khoảng ước tính.
             </p>
           ) : null}
         </div>
@@ -126,7 +119,8 @@ export function ContextPage({
               </p>
             ) : null}
             <p className="muted" style={{ marginTop: 8 }}>
-              Ví dụ Quận 1 vs Thủ Đức: có thể khác vì tiếp cận/vận chuyển, không phải vì app có bảng giá quận.
+              Ví dụ Quận 1 và Thủ Đức có thể khác vì vận chuyển / giờ thi công, không phải vì app có giá riêng từng
+              quận.
             </p>
           </div>
         ) : null}
@@ -226,8 +220,7 @@ export function ContextPage({
       <div className="card stack">
         <p style={{ fontWeight: 700, margin: 0 }}>Hoàn cảnh của bạn (tuỳ chọn)</p>
         <p className="muted" style={{ margin: 0 }}>
-          Tối đa 4 câu — bỏ qua được. Dùng để sắp hạng mục ưu tiên và gợi ý thương lượng (Assumption — đo bằng
-          completion / negotiate trong 2 tuần).
+          Tối đa 4 câu — bỏ qua được. Giúp sắp hạng mục ưu tiên và gợi ý cách nói với chủ nhà / môi giới.
         </p>
 
         <div>

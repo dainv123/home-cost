@@ -1,5 +1,5 @@
 import type { City, HouseType, ItemId, Severity } from "../data/catalog";
-import type { AccessKind } from "../data/locations";
+import { isSupportedCity, type AccessKind } from "../data/locations";
 import { isCompleter, type Answers } from "./formRules";
 
 export type SharePayload = {
@@ -85,6 +85,7 @@ export function decodeShare(q: string): Answers | null {
     };
     const version = Number(raw.v);
     if ((version !== 2 && version !== 3) || !raw.houseType || !raw.city) return null;
+    if (!isSupportedCity(raw.city)) return null;
     const access: AccessKind =
       version === 3 && raw.access
         ? raw.access

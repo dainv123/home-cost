@@ -1,8 +1,5 @@
 import type { City } from "./catalog";
 
-/** Cities with cited unit-rate tables in catalog. */
-export type RateCity = "hn" | "hcm";
-
 export type AccessKind = "easy" | "alley" | "restricted" | "unknown" | "";
 
 export type DistrictId = string;
@@ -14,17 +11,16 @@ export type District = {
   accessHint?: AccessKind;
 };
 
+/** Only cities with cited unit-rate tables. */
 export const CITY_OPTIONS: { id: City; label: string }[] = [
   { id: "hn", label: "Hà Nội" },
   { id: "hcm", label: "TP.HCM" },
-  { id: "dn", label: "Đà Nẵng" },
-  { id: "hp", label: "Hải Phòng" },
-  { id: "ct", label: "Cần Thơ" },
-  { id: "other", label: "Khu vực khác" },
 ];
 
+export const SUPPORTED_CITIES: readonly City[] = ["hn", "hcm"];
+
 /** Districts for picker — labels only; no invented district rates. */
-export const DISTRICTS: Record<"hn" | "hcm", District[]> = {
+export const DISTRICTS: Record<City, District[]> = {
   hn: [
     { id: "hn-hk", label: "Hoàn Kiếm / Ba Đình (trung tâm)", accessHint: "restricted" },
     { id: "hn-cg", label: "Cầu Giấy / Đống Đa / Thanh Xuân", accessHint: "alley" },
@@ -67,14 +63,8 @@ export const ACCESS_OPTIONS: { id: Exclude<AccessKind, "">; label: string; hint:
   },
 ];
 
-/** Map UI city → catalog rate city. Proxy cities are Assumptions (no local citations). */
-export function rateCityFor(city: City | ""): RateCity {
-  if (city === "hn" || city === "hp") return "hn";
-  return "hcm";
-}
-
-export function isProxyCity(city: City | ""): boolean {
-  return city === "dn" || city === "hp" || city === "ct" || city === "other";
+export function isSupportedCity(city: string | undefined | null): city is City {
+  return city === "hn" || city === "hcm";
 }
 
 export function cityLabel(city: City | ""): string {
@@ -82,7 +72,7 @@ export function cityLabel(city: City | ""): string {
 }
 
 export function districtLabel(city: City | "", districtId: string): string {
-  if (city !== "hn" && city !== "hcm") return "";
+  if (!isSupportedCity(city)) return "";
   return DISTRICTS[city].find((d) => d.id === districtId)?.label ?? "";
 }
 
@@ -107,6 +97,3 @@ export function accessCoeff(access: AccessKind): number {
     }
   }
 }
-
-/** Widen each side when using proxy city rates (Assumption). */
-export const PROXY_WIDEN = 0.12;

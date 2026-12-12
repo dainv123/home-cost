@@ -9,12 +9,13 @@ import {
   onHouseTypeChange,
   type Answers,
 } from "./engine/formRules";
+import type { HouseType } from "./data/catalog";
+import { DISTRICTS, isSupportedCity } from "./data/locations";
 import { decodeShare } from "./engine/share";
 import { ContextPage } from "./screens/ContextPage";
 import { InspectPage } from "./screens/InspectPage";
 import { LandingPage } from "./screens/LandingPage";
 import { ResultPage } from "./screens/ResultPage";
-import type { HouseType } from "./data/catalog";
 
 type Screen = "landing" | "context" | "inspect" | "result" | "loading";
 
@@ -32,11 +33,25 @@ function readQ(): string | null {
   return q && q.length > 0 ? q : null;
 }
 
+/** Drop removed proxy cities / stale districts so old drafts do not break. */
+function sanitizeAnswers(answers: Answers): Answers {
+  let next = { ...answers };
+  if (next.city && !isSupportedCity(next.city)) {
+    next = { ...next, city: "", districtId: "" };
+  }
+  if (isSupportedCity(next.city) && next.districtId) {
+    const ok = DISTRICTS[next.city].some((d) => d.id === next.districtId);
+    if (!ok) next = { ...next, districtId: "" };
+  }
+  return next;
+}
+
 function loadDraft(): Draft | null {
   try {
     const raw = sessionStorage.getItem(DRAFT_KEY);
     if (!raw) return null;
-    return JSON.parse(raw) as Draft;
+    const draft = JSON.parse(raw) as Draft;
+    return { ...draft, answers: sanitizeAnswers(draft.answers) };
   } catch {
     return null;
   }

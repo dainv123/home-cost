@@ -1,5 +1,5 @@
 import { GROUP_ORDER, ITEMS, type City, type HouseType, type ItemId, type Severity } from "../data/catalog";
-import type { AccessKind } from "../data/locations";
+import { isSupportedCity, type AccessKind } from "../data/locations";
 
 export type Answers = {
   houseType: HouseType | "";
@@ -113,9 +113,9 @@ export function parseYear(raw: string): number | "empty" | null {
 export function metadataErrors(answers: Answers): FieldErrors {
   const errors: FieldErrors = {};
   if (!answers.houseType) errors.houseType = "Hãy chọn loại nhà đang xem.";
-  if (!answers.city) errors.city = "Hãy chọn thành phố / khu vực của căn nhà.";
-  if ((answers.city === "hn" || answers.city === "hcm") && !answers.districtId) {
-    errors.districtId = "Chọn quận / khu vực gần đúng (không đổi bảng đơn giá theo quận).";
+  if (!answers.city) errors.city = "Hãy chọn thành phố của căn nhà.";
+  if (isSupportedCity(answers.city) && !answers.districtId) {
+    errors.districtId = "Chọn quận / khu vực gần đúng.";
   }
   if (!answers.access) {
     errors.access = "Chọn điều kiện tiếp cận / vận chuyển.";
