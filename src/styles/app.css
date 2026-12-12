@@ -223,10 +223,30 @@ a { color: var(--accent); }
 
 .item-row {
   border-top: 1px solid var(--line);
-  padding: 16px 0;
+  padding: 14px 0;
 }
 .item-row:first-child { border-top: 0; padding-top: 0; }
-.item-label { font-weight: 650; margin-bottom: 2px; line-height: 1.35; }
+.item-head {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+.item-illust {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: block;
+}
+.item-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 650;
+  line-height: 1.35;
+  padding-top: 4px;
+}
 .sev-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
