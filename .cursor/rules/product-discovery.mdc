@@ -1,0 +1,81 @@
+---
+description: Product Development Rules for Vietnam home inspection / repair-cost estimation
+alwaysApply: true
+---
+
+# Product Development Rules
+
+You are working on a Vietnam-focused home inspection and repair-cost estimation product.
+
+## Core principles
+
+1. Never implement a feature without understanding its user problem.
+2. Research actual user behavior before proposing UX.
+3. Prioritize behavioral validation over feature quantity.
+4. Design mobile-first.
+5. Optimize for minimum user effort and time-to-value.
+6. Never fabricate market data, renovation prices, or research findings.
+7. Clearly distinguish evidence, assumptions, and decisions.
+8. Do not make architectural or technical changes unrelated to the current task.
+
+## Product context
+
+The product helps second-hand home buyers in Ho Chi Minh City and Hanoi:
+
+- Identify potential repair issues.
+- Estimate repair costs.
+- Understand financial implications.
+- Compare contractor quotations.
+- Make informed negotiation decisions.
+
+The core validation metric is actual user behavior:
+
+- Checklist completion.
+- Result sharing.
+- Repeated assessments.
+- Contractor quote comparisons.
+- Negotiation or postponement actions.
+
+## UX principles
+
+- No mandatory registration before users experience value.
+- Avoid long forms and unnecessary steps.
+- Progressive disclosure.
+- Clear cost ranges and assumptions.
+- Explain uncertainty.
+- Make important actions obvious.
+- Every screen must have a clear user goal.
+- Support interrupted and resumed workflows.
+
+## Engineering principles
+
+- Inspect the existing codebase before making changes.
+- Reuse existing architecture and components where appropriate.
+- Keep components focused and maintainable.
+- Use strict typing.
+- Avoid unnecessary dependencies.
+- Follow existing naming and folder conventions.
+- Handle loading, error, empty, and success states.
+- Make interactions functional, not decorative.
+- Ensure accessibility and responsive behavior.
+
+## Working process
+
+Before implementation:
+
+1. Understand the requirement.
+2. Identify the user problem.
+3. Identify relevant evidence and assumptions.
+4. Define acceptance criteria.
+5. Propose the simplest implementation.
+6. Identify edge cases.
+
+Do not silently expand scope.
+
+After implementation:
+
+1. Run relevant tests.
+2. Run lint and type checks.
+3. Verify responsive behavior.
+4. Verify all interactions.
+5. Report completed work and remaining limitations.
