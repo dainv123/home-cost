@@ -1,11 +1,21 @@
 import {
   CITATION,
+  CONTINGENCY,
+  CRACK_AREA_FRACTION,
+  DOOR_PER_M2,
   ITEMS,
   MAINTENANCE_BUFFER_FACTOR,
+  ROOF_AREA_FRACTION,
+  SCOPE_COVERED,
+  SCOPE_NOT_COVERED,
   SEVERITY_FACTOR,
+  SITE_RATES,
+  SUPERVISION,
+  WALL_AREA_FACTOR,
   WC_M2,
   type ItemGroup,
   type ItemId,
+  type LineId,
   type Severity,
 } from "../data/catalog";
 import { accessCoeff, cityLabel, districtLabel } from "../data/locations";
@@ -20,7 +30,13 @@ import {
 
 const CAP_RATIO = 2.5;
 
-export type LineRange = { id: ItemId; group: ItemGroup; label: string; p25: number; p75: number };
+export type LineRange = {
+  id: LineId;
+  group: ItemGroup;
+  label: string;
+  p25: number;
+  p75: number;
+};
 
 export type Confidence = "low" | "medium" | "high";
 
@@ -44,6 +60,8 @@ export type EstimateResult = {
   usedMaintenanceBuffer: boolean;
   proInspectIds: ItemId[];
   location: LocationEffect;
+  scopeCovered: readonly string[];
+  scopeNotCovered: readonly string[];
 };
 
 function yearCoeff(year: number | "empty"): number {
@@ -62,16 +80,35 @@ function floorCoeff(answers: Answers, itemId: ItemId): number {
   return 1;
 }
 
-function qtyFor(itemId: ItemId, answers: Answers): number {
+function qtyFor(itemId: ItemId, answers: Answers, severity: "light" | "heavy"): number {
   const item = ITEMS.find((row) => row.id === itemId);
   if (!item) return 0;
   const area = parseArea(answers.areaM2) ?? 0;
   const wc = parseWc(answers.wcCount) ?? 1;
   switch (item.qty) {
-    case "area":
-      return area;
+    case "area": {
+      const mode = item.areaMode ?? "floor";
+      switch (mode) {
+        case "wall":
+          return area * WALL_AREA_FACTOR;
+        case "crack":
+          return area * CRACK_AREA_FRACTION[severity];
+        case "roof":
+          return area * ROOF_AREA_FRACTION;
+        case "floor":
+          return area;
+        default: {
+          const _never: never = mode;
+          return _never;
+        }
+      }
+    }
     case "wc":
       return wc * WC_M2;
+    case "door":
+      return Math.max(2, Math.round(area / DOOR_PER_M2));
+    case "fixture":
+      return Math.max(1, wc);
     case "none":
       return 0;
     default: {
@@ -105,6 +142,24 @@ function accessLabel(answers: Answers): string {
   }
 }
 
+/** Demo area (m²) implied by heavy/light finish & wet work — contractor quotes almost always bill phá dỡ. */
+function demoAreaM2(answers: Answers): number {
+  const area = parseArea(answers.areaM2) ?? 0;
+  const wc = parseWc(answers.wcCount) ?? 1;
+  let demo = 0;
+  const s = answers.severityByItemId;
+  if (s["19"] === "heavy") demo += area * 0.55;
+  else if (s["19"] === "light") demo += area * 0.18;
+  if (s["17"] === "heavy") demo += area * 0.12;
+  else if (s["17"] === "light") demo += area * 0.04;
+  if (s["18"] === "heavy") demo += area * 0.2;
+  else if (s["18"] === "light") demo += area * 0.06;
+  if (s["4"] === "heavy") demo += wc * WC_M2;
+  else if (s["4"] === "light") demo += wc * WC_M2 * 0.4;
+  if (s["1"] === "heavy") demo += area * 0.08;
+  return demo;
+}
+
 export function estimate(answers: Answers): EstimateResult {
   const rateCity = (answers.city === "hn" || answers.city === "hcm" ? answers.city : "hcm") as City;
   const aCoeff = accessCoeff(answers.access);
@@ -130,8 +185,9 @@ export function estimate(answers: Answers): EstimateResult {
     const ms = moneySeverity(sev);
     if (!ms || ms === "none" || ms === "skip") continue;
     if (!item.money) continue;
-    const factor = SEVERITY_FACTOR[ms];
-    const qty = qtyFor(item.id, answers);
+    // Crack qty already scales by severity band — do not double-discount with 0.4.
+    const factor = item.areaMode === "crack" ? 1 : SEVERITY_FACTOR[ms];
+    const qty = qtyFor(item.id, answers, ms === "heavy" ? "heavy" : "light");
     const rate = item.rates[rateCity];
     const light = yearCoeff(y) * aCoeff * floorCoeff(answers, item.id);
     let p25 = qty * rate.p25 * factor * light;
@@ -157,17 +213,52 @@ export function estimate(answers: Answers): EstimateResult {
       p75,
     });
     usedMaintenanceBuffer = true;
+  } else {
+    const demoM2 = demoAreaM2(answers);
+    if (demoM2 > 0.5) {
+      const demoRate = SITE_RATES.demo[rateCity];
+      const light = yearCoeff(y) * aCoeff;
+      lines.push({
+        id: "demo",
+        group: "site_extra",
+        label: "Phá dỡ / đục lớp cũ",
+        p25: demoM2 * demoRate.p25 * light,
+        p75: demoM2 * demoRate.p75 * light,
+      });
+      const trips = Math.max(1, Math.ceil(demoM2 / 45));
+      const debrisRate = SITE_RATES.debris[rateCity];
+      lines.push({
+        id: "debris",
+        group: "site_extra",
+        label: "Vận chuyển phế thải",
+        p25: trips * debrisRate.p25 * aCoeff,
+        p75: trips * debrisRate.p75 * aCoeff,
+      });
+    }
+
+    const workP25 = lines.reduce((s, l) => s + l.p25, 0);
+    const workP75 = lines.reduce((s, l) => s + l.p75, 0);
+    lines.push({
+      id: "contingency",
+      group: "site_extra",
+      label: "Dự phòng phát sinh",
+      p25: workP25 * CONTINGENCY.p25,
+      p75: workP75 * CONTINGENCY.p75,
+    });
+    const withContP25 = workP25 + workP25 * CONTINGENCY.p25;
+    const withContP75 = workP75 + workP75 * CONTINGENCY.p75;
+    lines.push({
+      id: "supervision",
+      group: "site_extra",
+      label: "Điều phối / giám sát nhẹ",
+      p25: withContP25 * SUPERVISION.p25,
+      p75: withContP75 * SUPERVISION.p75,
+    });
   }
 
-  const mid = lines.reduce((s, l) => s + (l.p25 + l.p75) / 2, 0);
-  const halfRms = Math.sqrt(
-    lines.reduce((s, l) => {
-      const half = (l.p75 - l.p25) / 2;
-      return s + half * half;
-    }, 0),
-  );
-  let p25 = mid - halfRms;
-  let p75 = mid + halfRms;
+  // Sum of lines (contractor quotes stack categories; RMS previously understated totals).
+  let p25 = lines.reduce((s, l) => s + l.p25, 0);
+  let p75 = lines.reduce((s, l) => s + l.p75, 0);
   if (p25 < 0) p25 = 0;
 
   const ratioBeforeCap = p25 > 0 ? p75 / p25 : 0;
@@ -231,6 +322,8 @@ export function estimate(answers: Answers): EstimateResult {
       accessFactor: aCoeff,
       notes,
     },
+    scopeCovered: SCOPE_COVERED,
+    scopeNotCovered: SCOPE_NOT_COVERED,
   };
 }
 

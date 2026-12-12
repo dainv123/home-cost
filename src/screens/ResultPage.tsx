@@ -112,8 +112,23 @@ export function ResultPage({
         </div>
         <p className="assumptions">
           Đây là ước tính, giá thực tế tùy thợ và vật tư. Khoảng theo mức bạn chọn trên checklist và đơn giá tham khảo
-          tại {result.location.rateCityLabel}. Chưa gồm nội thất cao cấp hay phá dỡ nặng nếu bạn không đánh dấu.
+          tại {result.location.rateCityLabel}.
         </p>
+      </div>
+
+      <div className="card stack-tight">
+        <p style={{ margin: 0, fontWeight: 700 }}>Khoảng này gồm gì</p>
+        <ul className="ask-list">
+          {result.scopeCovered.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
+        <p style={{ margin: 0, fontWeight: 700 }}>Chưa gồm</p>
+        <ul className="ask-list">
+          {result.scopeNotCovered.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
       </div>
 
       {result.location.notes.length > 0 ? (
@@ -236,9 +251,9 @@ export function ResultPage({
           <summary>Vì sao ra khoảng này?</summary>
           <div className="stack" style={{ marginTop: 10 }}>
             <p className="muted" style={{ margin: 0 }}>
-              Cộng các hạng mục bạn chọn Nhẹ/Nặng theo đơn giá tham khảo tại {result.location.rateCityLabel}; có điều chỉnh
-              nhẹ theo năm xây, tiếp cận và tầng cao khi có. Không đổi giá theo từng quận. Khoảng có thể bị giới hạn để
-              tránh chênh quá rộng.
+              Cộng các hạng mục bạn chọn Nhẹ/Nặng theo đơn giá tham khảo tại {result.location.rateCityLabel}, kèm phá dỡ,
+              vận chuyển phế thải và dự phòng khi có việc nặng. Có điều chỉnh nhẹ theo năm xây, tiếp cận và tầng cao khi
+              có. Không đổi giá theo từng quận.
             </p>
             <a href={result.citationUrl} target="_blank" rel="noreferrer">
               Xem bảng đơn giá tham khảo trên web

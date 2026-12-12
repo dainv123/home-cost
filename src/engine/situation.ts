@@ -1,26 +1,32 @@
-import { ITEMS, type ItemGroup, type ItemId } from "../data/catalog";
+import { ITEMS, type ItemGroup, type ItemId, type LineId } from "../data/catalog";
 import type { Answers } from "./formRules";
 import type { EstimateResult, LineRange } from "./estimate";
 import { formatTrieu } from "./estimate";
+
+const ADDON_IDS = new Set(["demo", "debris", "contingency", "supervision"]);
 
 /** Urgency weight by group for purpose/timeline ordering. */
 const GROUP_URGENCY: Record<
   Answers["purpose"] | "default",
   Partial<Record<ItemGroup, number>>
 > = {
-  live: { structure_leak: 40, electric_water: 30, wet: 20, finish: 10 },
-  rent: { wet: 35, electric_water: 30, structure_leak: 25, finish: 20 },
-  resell: { structure_leak: 35, finish: 30, wet: 20, electric_water: 15 },
-  "": { structure_leak: 35, electric_water: 25, wet: 25, finish: 15 },
-  default: { structure_leak: 35, electric_water: 25, wet: 25, finish: 15 },
+  live: { structure_leak: 40, electric_water: 30, wet: 20, finish: 10, site_extra: 35 },
+  rent: { wet: 35, electric_water: 30, structure_leak: 25, finish: 20, site_extra: 30 },
+  resell: { structure_leak: 35, finish: 30, wet: 20, electric_water: 15, site_extra: 25 },
+  "": { structure_leak: 35, electric_water: 25, wet: 25, finish: 15, site_extra: 30 },
+  default: { structure_leak: 35, electric_water: 25, wet: 25, finish: 15, site_extra: 30 },
 };
 
-export function urgencyScore(itemId: ItemId, answers: Answers): number {
+export function urgencyScore(itemId: LineId, answers: Answers): number {
+  if (ADDON_IDS.has(itemId)) {
+    if (itemId === "demo" || itemId === "debris") return 55;
+    return 40;
+  }
   const item = ITEMS.find((i) => i.id === itemId);
   if (!item) return 0;
   const map = GROUP_URGENCY[answers.purpose] ?? GROUP_URGENCY.default;
   let score = map[item.group] ?? 10;
-  const sev = answers.severityByItemId[itemId];
+  const sev = answers.severityByItemId[itemId as ItemId];
   if (sev === "heavy") score += 50;
   else if (sev === "light") score += 20;
   if (answers.timeline === "asap") score += 15;
@@ -36,10 +42,15 @@ export function splitBeforeMoveIn(result: EstimateResult, answers: Answers): {
   const before: LineRange[] = [];
   const defer: LineRange[] = [];
   for (const line of result.lines) {
+    if (ADDON_IDS.has(line.id)) {
+      before.push(line);
+      continue;
+    }
     const item = ITEMS.find((i) => i.id === line.id);
-    const sev = answers.severityByItemId[line.id];
+    const sev = answers.severityByItemId[line.id as ItemId];
     const heavy = sev === "heavy";
-    const structure = item?.group === "structure_leak" || item?.group === "electric_water" || item?.group === "wet";
+    const structure =
+      item?.group === "structure_leak" || item?.group === "electric_water" || item?.group === "wet";
     if (heavy || (asap && structure) || item?.structuralFlag) before.push(line);
     else defer.push(line);
   }
