@@ -1,10 +1,13 @@
 import type { City, HouseType, ItemId, Severity } from "../data/catalog";
+import type { AccessKind } from "../data/locations";
 import { isCompleter, type Answers } from "./formRules";
 
 export type SharePayload = {
-  v: 2;
+  v: 3;
   houseType: HouseType;
   city: City;
+  districtId: string;
+  access: AccessKind;
   areaM2: number;
   note: string;
   wcCount: number;
@@ -12,6 +15,10 @@ export type SharePayload = {
   yearBuilt: number | null;
   alleyUnder3m: boolean;
   severityByItemId: Partial<Record<ItemId, Severity>>;
+  purpose: Answers["purpose"];
+  budgetBand: Answers["budgetBand"];
+  timeline: Answers["timeline"];
+  dealStage: Answers["dealStage"];
 };
 
 function toBase64Url(json: string): string {
@@ -37,16 +44,22 @@ export function answersToPayload(answers: Answers): SharePayload | null {
   const floorCount = Number(answers.floorCount || "1");
   const yearRaw = answers.yearBuilt.trim();
   return {
-    v: 2,
+    v: 3,
     houseType: answers.houseType,
     city: answers.city,
+    districtId: answers.districtId,
+    access: answers.access,
     areaM2,
     note: answers.note.slice(0, 80),
     wcCount,
     floorCount,
     yearBuilt: yearRaw === "" ? null : Number(yearRaw),
-    alleyUnder3m: answers.houseType === "apartment" ? false : answers.alleyUnder3m,
+    alleyUnder3m: answers.houseType === "apartment" ? false : answers.access === "alley",
     severityByItemId: { ...answers.severityByItemId },
+    purpose: answers.purpose,
+    budgetBand: answers.budgetBand,
+    timeline: answers.timeline,
+    dealStage: answers.dealStage,
   };
 }
 
@@ -58,18 +71,42 @@ export function encodeShare(answers: Answers): string | null {
 
 export function decodeShare(q: string): Answers | null {
   try {
-    const raw = JSON.parse(fromBase64Url(q)) as SharePayload;
-    if (raw.v !== 2 || !raw.houseType || !raw.city) return null;
+    const raw = JSON.parse(fromBase64Url(q)) as Partial<SharePayload> & {
+      v?: number;
+      houseType?: HouseType;
+      city?: City;
+      alleyUnder3m?: boolean;
+      severityByItemId?: Partial<Record<ItemId, Severity>>;
+      areaM2?: number;
+      note?: string;
+      wcCount?: number;
+      floorCount?: number;
+      yearBuilt?: number | null;
+    };
+    const version = Number(raw.v);
+    if ((version !== 2 && version !== 3) || !raw.houseType || !raw.city) return null;
+    const access: AccessKind =
+      version === 3 && raw.access
+        ? raw.access
+        : raw.alleyUnder3m
+          ? "alley"
+          : "unknown";
     return {
       houseType: raw.houseType,
       city: raw.city,
-      areaM2: String(raw.areaM2),
+      districtId: raw.districtId || "",
+      access,
+      areaM2: String(raw.areaM2 ?? ""),
       note: raw.note || "",
       wcCount: String(raw.wcCount || 1),
       floorCount: String(raw.floorCount || 1),
       yearBuilt: raw.yearBuilt == null ? "" : String(raw.yearBuilt),
-      alleyUnder3m: !!raw.alleyUnder3m,
-      severityByItemId: { ...raw.severityByItemId },
+      alleyUnder3m: !!raw.alleyUnder3m || access === "alley",
+      severityByItemId: { ...(raw.severityByItemId ?? {}) },
+      purpose: raw.purpose || "",
+      budgetBand: raw.budgetBand || "",
+      timeline: raw.timeline || "",
+      dealStage: raw.dealStage || "",
     };
   } catch {
     return null;

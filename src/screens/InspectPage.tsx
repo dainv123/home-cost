@@ -3,6 +3,7 @@ import { GROUP_LABEL, type ItemId, type Severity } from "../data/catalog";
 import { GUIDE_INTRO, SEVERITY_GUIDE } from "../data/severityGuide";
 import { ItemIllustration } from "../components/ItemIllustration";
 import { answeredPct, groupsFor, type Answers } from "../engine/formRules";
+import { urgencyScore } from "../engine/situation";
 import { track } from "../analytics/track";
 
 const SEV: { id: Severity; label: string; hint: string }[] = [
@@ -128,7 +129,9 @@ export function InspectPage({
       </p>
 
       <div className="card">
-        {current.items.map((item) => {
+        {[...current.items]
+          .sort((a, b) => urgencyScore(b.id, answers) - urgencyScore(a.id, answers))
+          .map((item) => {
           const sev = answers.severityByItemId[item.id];
           const guide = SEVERITY_GUIDE[item.id];
           const open = openGuideId === item.id;

@@ -57,26 +57,35 @@ Không phải báo giá thợ · Không thay kiểm sổ
 
 ### S1 — Context
 
-**User goal:** Enter only what changes the estimate.  
-**Required info:** `city` (HN|HCM), `houseType` (townhouse|apartment), `areaM2` (number).  
-**Optional:** short label (“Nhà hẻm Q.3”), floor count / WC if engine needs (**Assumption**: keep if catalog requires).  
-**Primary:** `Tiếp tục` → S2 (enabled when required valid).  
+**User goal:** Enter only what changes the estimate + optional buyer situation.  
+**Required info:** `city` (HN|HCM|Đà Nẵng|Hải Phòng|Cần Thơ|khác), `houseType`, `areaM2`, `access` (easy|alley|restricted|unknown); for HN/HCM also `districtId` (label only — **no district price table**).  
+**Optional — Hoàn cảnh (max 4, skippable):** purpose (ở/thuê/bán lại), budget band, timeline, deal stage (còn thương lượng / đã cọc / chưa quyết).  
+**Primary:** `Tiếp tục` → S2.  
 **Secondary:** Back to S0.  
-**Hypothesis:** H4 (low effort entry).  
-**Friction:** Too many meta fields → drop. Cap at ≤5 inputs.
+**Hypothesis:** H4 (low effort entry); situation improves negotiate/postpone quality (**Assumption** — validate via 2-week metrics).  
+**Friction:** Too many meta fields → keep situation optional chips only.
 
 ```
 Bước 1/2 · Nhà đang xem
-○ Hà Nội   ○ TP.HCM
+○ HN ○ HCM ○ Đà Nẵng ○ Hải Phòng ○ Cần Thơ ○ Khác
+( nếu HN/HCM ) Quận/khu vực gần đúng…
+Vị trí có làm khó vận chuyển / giờ thi công?
+○ Dễ ○ Hẻm hẹp ○ Hạn chế giờ/nội quy ○ Chưa rõ
 ○ Nhà phố/thổ cư   ○ Chung cư
-Diện tích sử dụng ~ [___] m²
-(tuỳ chọn) Ghi chú căn: [________]
+Diện tích ~ [___] m²
+
+Hoàn cảnh (tuỳ chọn)
+○ Ở / Cho thuê / Bán lại
+○ Ngân sách eo hẹp / vừa / linh hoạt
+○ Cần xong sớm / vài tháng / linh hoạt
+○ Còn thương lượng / Đã cọc / Chưa quyết
 
 [ Tiếp tục ]
 ```
 
-**Interactions:** Large tap targets; numeric keypad for area; inline validation (“Nhập m²”).  
-**Edge:** area &lt;10 or &gt;500 → warn, allow continue with confirmation (**Assumption**).
+**Interactions:** Large tap targets; numeric keypad for area; inline validation.  
+**Location policy:** See `docs/research/location-price-variance.md` — access factors yes; per-district coefficients **no**.  
+**Edge:** area &lt;10 or &gt;500 → warn, allow continue with confirmation (**Assumption**).  
 
 ---
 
