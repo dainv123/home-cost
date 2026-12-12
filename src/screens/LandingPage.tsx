@@ -48,7 +48,7 @@ export function LandingPage({
           </div>
         </div>
       ) : null}
-      <p className="meta">HN / HCM · nhà cũ</p>
+      <p className="meta">Hà Nội / TP.HCM · nhà cũ</p>
       <p className="brand">Ước tính sửa nhà</p>
       <h1 id="main" className="display" tabIndex={-1}>
         Khoảng chi phí sửa trước khi đặt cọc

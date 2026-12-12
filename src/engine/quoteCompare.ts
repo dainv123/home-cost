@@ -33,7 +33,7 @@ export type QuoteCompareResult = {
 };
 
 const MIN_QUOTE_VND = 1_000_000;
-const FAR_ABOVE_RATIO = 1.75; // vs p75 — Assumption beyond S4 “above”
+const FAR_ABOVE_RATIO = 1.75; // vs p75
 
 export function digitsOnly(raw: string): string {
   return String(raw).replace(/[^\d]/g, "");
@@ -169,7 +169,7 @@ export function compareQuote(input: QuoteCompareInput): QuoteCompareResult {
       break;
     case "far_above":
       suggestion =
-        "Cao hơn rõ so với khoảng checklist. Cân nhắc xin báo giá chi tiết theo hạng mục, hoặc thuê khảo sát độc lập trước khi cọc — giả định checklist chưa gồm nội thất/xây mới.";
+        "Cao hơn rõ so với khoảng checklist. Nên xin báo giá chi tiết theo hạng mục, hoặc thuê khảo sát độc lập trước khi cọc — checklist thường chưa gồm nội thất hay xây mới.";
       break;
     default: {
       const _n: never = band;

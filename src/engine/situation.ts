@@ -3,7 +3,7 @@ import type { Answers } from "./formRules";
 import type { EstimateResult, LineRange } from "./estimate";
 import { formatTrieu } from "./estimate";
 
-/** Urgency weight by group for purpose/timeline — Assumption to validate in 2-week test. */
+/** Urgency weight by group for purpose/timeline ordering. */
 const GROUP_URGENCY: Record<
   Answers["purpose"] | "default",
   Partial<Record<ItemGroup, number>>
@@ -48,12 +48,7 @@ export function splitBeforeMoveIn(result: EstimateResult, answers: Answers): {
   return { before, defer };
 }
 
-/**
- * Negotiate vs walk suggestion tuned by budget + deal stage.
- * Rule (plain): if estimate mid > tight budget band → lean postpone/walk survey;
- * if still negotiating and mid fits → soft negotiate; if deposited → survey before more spend.
- * Bands are Assumptions (no VN budget distribution in research).
- */
+/** Plain buyer tip from optional situation answers. */
 export function situationSuggestion(result: EstimateResult, answers: Answers): string {
   const mid = (result.p25Vnd + result.p75Vnd) / 2;
   const midTr = formatTrieu(mid);

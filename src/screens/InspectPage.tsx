@@ -176,11 +176,6 @@ export function InspectPage({
                   <p className="banner" role="status" style={{ margin: 0 }}>
                     {guide.proCheck}
                   </p>
-                  <p className="guide-source muted">
-                    {guide.source === "research"
-                      ? `Nguồn định hướng: research (${guide.cite ?? "docs/research"}). Ngưỡng số là Assumption.`
-                      : "Tiêu chí chi tiết: Assumption (chưa có ngưỡng đo trong research) — dùng để thống nhất cách chấm."}
-                  </p>
                 </div>
               ) : null}
 

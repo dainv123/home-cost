@@ -3,7 +3,8 @@
 **Status:** Spec only — **no implementation** until Phase 3 go-ahead  
 **Date:** 2026-12-12 (Asia/Saigon)  
 **Basis:** `docs/research/*` (desk research ≠ interviews)  
-**Vertical slice:** **Start → Inspect → Estimate → Result → Share**
+**Vertical slice:** **Bắt đầu → Thông tin căn → Kiểm tra nhanh → Kết quả → Sao chép link**  
+**Product language:** Fully Vietnamese buyer-facing UI (`lang="vi"`). Analyst / research wording stays in `docs/` only.
 
 ## Documents
 
