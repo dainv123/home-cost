@@ -32,6 +32,9 @@ export function ContextPage({
         Thông tin căn
       </h1>
       <p className="lede">Chỉ vài ô để chọn bảng đơn giá — rồi tới kiểm tra nhanh.</p>
+      <p className="muted" style={{ marginTop: -8 }}>
+        Đơn giá theo thành phố (HN hoặc TP.HCM). Chưa tách theo quận / phường vì chưa có bảng giá theo khu vực.
+      </p>
 
       <div className="card stack">
         <div>

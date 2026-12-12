@@ -1,4 +1,5 @@
 import { GROUP_LABEL, type ItemId, type Severity } from "../data/catalog";
+import { ItemIllustration } from "../components/ItemIllustration";
 import { answeredPct, groupsFor, type Answers } from "../engine/formRules";
 import { track } from "../analytics/track";
 
@@ -114,8 +115,11 @@ export function InspectPage({
           const sev = answers.severityByItemId[item.id];
           return (
             <div className="item-row" key={item.id}>
-              <div className="item-label" id={`item-${item.id}`}>
-                {item.label}
+              <div className="item-head">
+                <ItemIllustration id={item.id} />
+                <div className="item-label" id={`item-${item.id}`}>
+                  {item.label}
+                </div>
               </div>
               <div className="sev-grid" role="group" aria-labelledby={`item-${item.id}`}>
                 {SEV.map((opt) => (
