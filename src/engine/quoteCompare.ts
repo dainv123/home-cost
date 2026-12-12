@@ -169,7 +169,7 @@ export function compareQuote(input: QuoteCompareInput): QuoteCompareResult {
       break;
     case "far_above":
       suggestion =
-        "Cao hơn rõ so với khoảng checklist. Nên xin báo giá chi tiết theo hạng mục, hoặc thuê khảo sát độc lập trước khi cọc — checklist thường chưa gồm nội thất hay xây mới.";
+        "Cao hơn rõ so với khoảng checklist. Xin báo giá chi tiết theo hạng mục (phá dỡ, vật tư, nội thất, xây mới) hoặc thuê khảo sát độc lập trước khi cọc — khoảng app đã gồm dự phòng cơ bản nhưng chưa gồm nội thất cao cấp / xây mới.";
       break;
     default: {
       const _n: never = band;

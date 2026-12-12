@@ -1,0 +1,286 @@
+{
+  "method": "Per (itemKey, city): keep quality≠exclude; dedupe by sourceUrl+unit+band; p25 = Q1 of lows (median of lows if n<4); p75 = Q3 of highs (median of highs if n<4); n=1 → mid±20% and thinEvidence. Prefer unit-matched rows (đồng/m² floor or work surface as labeled).",
+  "fetchedAt": "2026-12-12",
+  "cities": {
+    "hn": {
+      "paint_wall_m2": {
+        "p25": 70000,
+        "p75": 120000,
+        "n": 3,
+        "thinEvidence": false,
+        "sources": [
+          "https://thaisonhai.vn/bang-gia-sua-nha-tron-goi/",
+          "https://ngoinhavietxanh.vn/bang-gia-sua-chua-nha-o-ha-noi/",
+          "https://suachuanhao.vn/bang-gia-sua-chua-nha-tron-goi/"
+        ]
+      },
+      "waterproof_wc_m2": {
+        "p25": 180000,
+        "p75": 350000,
+        "n": 3,
+        "thinEvidence": false,
+        "sources": [
+          "https://thaisonhai.vn/bang-gia-sua-nha-tron-goi/",
+          "https://ngoinhavietxanh.vn/bang-gia-sua-chua-nha-o-ha-noi/",
+          "https://nhanthuy.vn/bang-gia-chong-tham/"
+        ]
+      },
+      "waterproof_roof_m2": {
+        "p25": 120000,
+        "p75": 280000,
+        "n": 3,
+        "thinEvidence": false,
+        "sources": [
+          "https://thaisonhai.vn/bang-gia-sua-nha-tron-goi/",
+          "https://ngoinhavietxanh.vn/bang-gia-sua-chua-nha-o-ha-noi/",
+          "https://nhanthuy.vn/bang-gia-chong-tham/"
+        ]
+      },
+      "waterproof_wall_m2": {
+        "p25": 100000,
+        "p75": 220000,
+        "n": 3,
+        "thinEvidence": false,
+        "sources": [
+          "https://thaisonhai.vn/bang-gia-sua-nha-tron-goi/",
+          "https://ngoinhavietxanh.vn/bang-gia-sua-chua-nha-o-ha-noi/",
+          "https://nhanthuy.vn/bang-gia-chong-tham/"
+        ]
+      },
+      "tile_labor_m2": {
+        "p25": 120000,
+        "p75": 220000,
+        "n": 3,
+        "thinEvidence": false,
+        "sources": [
+          "https://thaisonhai.vn/bang-gia-sua-nha-tron-goi/",
+          "https://ngoinhavietxanh.vn/bang-gia-sua-chua-nha-o-ha-noi/",
+          "https://suachuanhao.vn/bang-gia-sua-chua-nha-tron-goi/"
+        ]
+      },
+      "ceiling_gypsum_m2": {
+        "p25": 170000,
+        "p75": 300000,
+        "n": 3,
+        "thinEvidence": false,
+        "sources": [
+          "https://thaisonhai.vn/bang-gia-sua-nha-tron-goi/",
+          "https://ngoinhavietxanh.vn/bang-gia-sua-chua-nha-o-ha-noi/",
+          "https://suachuanhao.vn/bang-gia-sua-chua-nha-tron-goi/"
+        ]
+      },
+      "elec_floor_m2": {
+        "p25": 135000,
+        "p75": 265000,
+        "n": 2,
+        "thinEvidence": false,
+        "sources": [
+          "https://thaisonhai.vn/bang-gia-sua-nha-tron-goi/",
+          "https://ngoinhavietxanh.vn/bang-gia-sua-chua-nha-o-ha-noi/"
+        ]
+      },
+      "water_floor_m2": {
+        "p25": 75000,
+        "p75": 170000,
+        "n": 2,
+        "thinEvidence": false,
+        "sources": [
+          "https://thaisonhai.vn/bang-gia-sua-nha-tron-goi/",
+          "https://ngoinhavietxanh.vn/bang-gia-sua-chua-nha-o-ha-noi/"
+        ]
+      },
+      "crack_m2": {
+        "p25": 300000,
+        "p75": 425000,
+        "n": 2,
+        "thinEvidence": false,
+        "sources": [
+          "https://thaisonhai.vn/bang-gia-sua-nha-tron-goi/",
+          "https://ngoinhavietxanh.vn/bang-gia-sua-chua-nha-o-ha-noi/"
+        ]
+      },
+      "demo_tile_m2": {
+        "p25": 50000,
+        "p75": 120000,
+        "n": 3,
+        "thinEvidence": false,
+        "sources": [
+          "https://thaisonhai.vn/bang-gia-sua-nha-tron-goi/",
+          "https://ngoinhavietxanh.vn/bang-gia-sua-chua-nha-o-ha-noi/",
+          "https://suachuanhao.vn/bang-gia-sua-chua-nha-tron-goi/"
+        ]
+      },
+      "debris_trip": {
+        "p25": 750000,
+        "p75": 1450000,
+        "n": 2,
+        "thinEvidence": false,
+        "sources": [
+          "https://thaisonhai.vn/bang-gia-sua-nha-tron-goi/",
+          "https://ngoinhavietxanh.vn/bang-gia-sua-chua-nha-o-ha-noi/"
+        ]
+      },
+      "door_set": {
+        "p25": 3000000,
+        "p75": 6000000,
+        "n": 2,
+        "thinEvidence": false,
+        "sources": [
+          "https://thaisonhai.vn/bang-gia-sua-nha-tron-goi/",
+          "https://ngoinhavietxanh.vn/bang-gia-sua-chua-nha-o-ha-noi/"
+        ]
+      },
+      "fixture_wc_set": {
+        "p25": 2250000,
+        "p75": 7000000,
+        "n": 2,
+        "thinEvidence": false,
+        "sources": [
+          "https://daibau.vn/sua-chua-nha-ve-sinh/",
+          "https://thaisonhai.vn/bang-gia-sua-nha-tron-goi/"
+        ]
+      }
+    },
+    "hcm": {
+      "paint_wall_m2": {
+        "p25": 77500,
+        "p75": 152500,
+        "n": 4,
+        "thinEvidence": false,
+        "sources": [
+          "https://lenguyen.vn/bang-gia-sua-chua-nha/",
+          "https://krongpa.vn/bang-gia-sua-nha/",
+          "https://1fix.vn/bang-gia-sua-chua-nha/",
+          "https://minhduy.vn/bang-gia-sua-nha-tron-goi/"
+        ]
+      },
+      "waterproof_wc_m2": {
+        "p25": 200000,
+        "p75": 380000,
+        "n": 3,
+        "thinEvidence": false,
+        "sources": [
+          "https://lenguyen.vn/bang-gia-sua-chua-nha/",
+          "https://krongpa.vn/bang-gia-sua-nha/",
+          "https://1fix.vn/bang-gia-sua-chua-nha/"
+        ]
+      },
+      "waterproof_roof_m2": {
+        "p25": 140000,
+        "p75": 300000,
+        "n": 3,
+        "thinEvidence": false,
+        "sources": [
+          "https://lenguyen.vn/bang-gia-sua-chua-nha/",
+          "https://krongpa.vn/bang-gia-sua-nha/",
+          "https://minhduy.vn/bang-gia-sua-nha-tron-goi/"
+        ]
+      },
+      "waterproof_wall_m2": {
+        "p25": 105000,
+        "p75": 220000,
+        "n": 2,
+        "thinEvidence": false,
+        "sources": [
+          "https://lenguyen.vn/bang-gia-sua-chua-nha/",
+          "https://1fix.vn/bang-gia-sua-chua-nha/"
+        ]
+      },
+      "tile_labor_m2": {
+        "p25": 130000,
+        "p75": 240000,
+        "n": 3,
+        "thinEvidence": false,
+        "sources": [
+          "https://lenguyen.vn/bang-gia-sua-chua-nha/",
+          "https://krongpa.vn/bang-gia-sua-nha/",
+          "https://1fix.vn/bang-gia-sua-chua-nha/"
+        ]
+      },
+      "ceiling_gypsum_m2": {
+        "p25": 190000,
+        "p75": 340000,
+        "n": 3,
+        "thinEvidence": false,
+        "sources": [
+          "https://lenguyen.vn/bang-gia-sua-chua-nha/",
+          "https://krongpa.vn/bang-gia-sua-nha/",
+          "https://minhduy.vn/bang-gia-sua-nha-tron-goi/"
+        ]
+      },
+      "elec_floor_m2": {
+        "p25": 160000,
+        "p75": 300000,
+        "n": 3,
+        "thinEvidence": false,
+        "sources": [
+          "https://lenguyen.vn/bang-gia-sua-chua-nha/",
+          "https://krongpa.vn/bang-gia-sua-nha/",
+          "https://1fix.vn/bang-gia-sua-chua-nha/"
+        ]
+      },
+      "water_floor_m2": {
+        "p25": 87500,
+        "p75": 195000,
+        "n": 2,
+        "thinEvidence": false,
+        "sources": [
+          "https://lenguyen.vn/bang-gia-sua-chua-nha/",
+          "https://krongpa.vn/bang-gia-sua-nha/"
+        ]
+      },
+      "crack_m2": {
+        "p25": 290000,
+        "p75": 490000,
+        "n": 2,
+        "thinEvidence": false,
+        "sources": [
+          "https://lenguyen.vn/bang-gia-sua-chua-nha/",
+          "https://krongpa.vn/bang-gia-sua-nha/"
+        ]
+      },
+      "demo_tile_m2": {
+        "p25": 60000,
+        "p75": 150000,
+        "n": 3,
+        "thinEvidence": false,
+        "sources": [
+          "https://lenguyen.vn/bang-gia-sua-chua-nha/",
+          "https://krongpa.vn/bang-gia-sua-nha/",
+          "https://1fix.vn/bang-gia-sua-chua-nha/"
+        ]
+      },
+      "debris_trip": {
+        "p25": 900000,
+        "p75": 1800000,
+        "n": 3,
+        "thinEvidence": false,
+        "sources": [
+          "https://lenguyen.vn/bang-gia-sua-chua-nha/",
+          "https://krongpa.vn/bang-gia-sua-nha/",
+          "https://minhduy.vn/bang-gia-sua-nha-tron-goi/"
+        ]
+      },
+      "door_set": {
+        "p25": 2900000,
+        "p75": 6500000,
+        "n": 2,
+        "thinEvidence": false,
+        "sources": [
+          "https://lenguyen.vn/bang-gia-sua-chua-nha/",
+          "https://krongpa.vn/bang-gia-sua-nha/"
+        ]
+      },
+      "fixture_wc_set": {
+        "p25": 2350000,
+        "p75": 8250000,
+        "n": 2,
+        "thinEvidence": false,
+        "sources": [
+          "https://lenguyen.vn/bang-gia-sua-chua-nha/",
+          "https://1fix.vn/bang-gia-sua-chua-nha/"
+        ]
+      }
+    }
+  }
+}
