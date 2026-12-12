@@ -1,16 +1,12 @@
 import { GROUP_LABEL, type ItemId, type Severity } from "../data/catalog";
-import {
-  answeredPct,
-  groupsFor,
-  type Answers,
-} from "../engine/formRules";
+import { answeredPct, groupsFor, type Answers } from "../engine/formRules";
 import { track } from "../analytics/track";
 
-const SEV: { id: Severity; label: string }[] = [
-  { id: "none", label: "OK" },
-  { id: "light", label: "Nhẹ" },
-  { id: "heavy", label: "Nặng" },
-  { id: "skip", label: "Không rõ" },
+const SEV: { id: Severity; label: string; hint: string }[] = [
+  { id: "none", label: "Ổn", hint: "Không thấy vấn đề" },
+  { id: "light", label: "Nhẹ", hint: "Sửa nhỏ / thẩm mỹ" },
+  { id: "heavy", label: "Nặng", hint: "Có thể tốn kém" },
+  { id: "skip", label: "Chưa rõ", hint: "Chưa kiểm tra được" },
 ];
 
 export function InspectPage({
@@ -31,11 +27,16 @@ export function InspectPage({
   const groups = groupsFor(answers.houseType);
   const current = groups[groupIndex];
   const pct = answeredPct(answers);
+
   if (!current) {
     return (
       <div className="stack">
-        <p className="banner">Không có hạng mục phù hợp. Quay lại chọn loại nhà.</p>
-        <button type="button" className="btn btn-ghost" onClick={onBack}>Quay lại</button>
+        <p className="banner" role="alert">
+          Không có hạng mục phù hợp với loại nhà này. Quay lại chọn lại loại nhà.
+        </p>
+        <button type="button" className="btn btn-ghost" onClick={onBack}>
+          Quay lại
+        </button>
       </div>
     );
   }
@@ -84,28 +85,47 @@ export function InspectPage({
     <div className="stack">
       <div className="topbar">
         <span className="brand">Kiểm tra nhanh</span>
-        <span className="muted">{pct}%</span>
+        <span className="muted" aria-live="polite">
+          {pct}%
+        </span>
       </div>
-      <div className="progress" aria-hidden="true"><span style={{ width: `${pct}%` }} /></div>
+      <div
+        className="progress"
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={pct}
+        aria-label="Tiến độ checklist"
+      >
+        <span style={{ width: `${pct}%` }} />
+      </div>
       <p className="meta">
         Nhóm {groupIndex + 1}/{groups.length} · {GROUP_LABEL[current.g]}
       </p>
-      <h1 className="display" style={{ fontSize: "1.45rem" }}>{GROUP_LABEL[current.g]}</h1>
-      <p className="muted">Đã chọn {currentDone}/{current.items.length} mục trong nhóm này</p>
+      <h1 className="display" style={{ fontSize: "1.4rem" }}>
+        {GROUP_LABEL[current.g]}
+      </h1>
+      <p className="muted">
+        Đã chọn {currentDone}/{current.items.length} mục trong nhóm này
+      </p>
 
       <div className="card">
         {current.items.map((item) => {
           const sev = answers.severityByItemId[item.id];
           return (
             <div className="item-row" key={item.id}>
-              <div style={{ fontWeight: 600 }}>{item.label}</div>
-              <div className="sev-grid" role="group" aria-label={item.label}>
+              <div className="item-label" id={`item-${item.id}`}>
+                {item.label}
+              </div>
+              <div className="sev-grid" role="group" aria-labelledby={`item-${item.id}`}>
                 {SEV.map((opt) => (
                   <button
                     key={opt.id}
                     type="button"
                     className="sev"
                     aria-pressed={sev === opt.id}
+                    aria-label={`${opt.label}: ${opt.hint}`}
+                    title={opt.hint}
                     onClick={() => setSev(item.id, opt.id)}
                   >
                     {opt.label}
@@ -118,21 +138,31 @@ export function InspectPage({
       </div>
 
       <button type="button" className="btn btn-ghost btn-block" onClick={markGroupNone}>
-        Đánh dấu cả nhóm: OK
+        Đánh dấu cả nhóm: Ổn
       </button>
-      <div className="row space-between">
-        <button type="button" className="btn btn-ghost" onClick={goPrev}>←</button>
+      <div className="nav-bar">
+        <button
+          type="button"
+          className="btn btn-ghost btn-icon"
+          aria-label="Quay lại"
+          onClick={goPrev}
+        >
+          ←
+        </button>
         <button
           type="button"
           className="btn btn-primary"
+          style={{ flex: 1 }}
           disabled={!currentComplete}
           onClick={goNext}
         >
-          {groupIndex < groups.length - 1 ? "Tiếp" : "Xem khoảng tiền"}
+          {groupIndex < groups.length - 1 ? "Tiếp nhóm" : "Xem khoảng tiền"}
         </button>
       </div>
       {!currentComplete ? (
-        <p className="muted">Chọn hết mục trong nhóm (có thể chọn “Không rõ”).</p>
+        <p className="muted">
+          Chọn hết mục trong nhóm. Nếu chưa xem kỹ, chọn “Chưa rõ”.
+        </p>
       ) : null}
     </div>
   );

@@ -3,9 +3,15 @@ import { track } from "../analytics/track";
 
 export function LandingPage({
   brokenLink,
+  resumeOffer,
+  onResume,
+  onDiscardResume,
   onStart,
 }: {
   brokenLink: boolean;
+  resumeOffer: boolean;
+  onResume: () => void;
+  onDiscardResume: () => void;
   onStart: () => void;
 }) {
   const [openTrust, setOpenTrust] = useState(false);
@@ -18,10 +24,28 @@ export function LandingPage({
 
   return (
     <div className="stack">
-      <a className="skip" href="#main">Bỏ qua nội dung</a>
+      <a className="skip" href="#main">
+        Bỏ qua nội dung
+      </a>
       {brokenLink ? (
-        <div className="banner-danger banner" role="alert">
-          Link kết quả không đọc được. Bắt đầu ước tính mới, hoặc nhờ người gửi lại link.
+        <div className="banner banner-danger" role="alert">
+          Không mở được link kết quả. Bắt đầu ước tính mới, hoặc nhờ người gửi lại link.
+        </div>
+      ) : null}
+      {resumeOffer ? (
+        <div className="card stack-tight" role="region" aria-label="Tiếp tục bản nháp">
+          <p style={{ margin: 0, fontWeight: 700 }}>Bạn còn bản nháp chưa xong</p>
+          <p className="muted" style={{ margin: 0 }}>
+            Có thể tiếp tục checklist trước đó trên trình duyệt này.
+          </p>
+          <div className="row">
+            <button type="button" className="btn btn-primary" onClick={onResume}>
+              Tiếp tục bản nháp
+            </button>
+            <button type="button" className="btn btn-ghost" onClick={onDiscardResume}>
+              Bỏ bản nháp
+            </button>
+          </div>
         </div>
       ) : null}
       <p className="meta">HN / HCM · nhà cũ</p>
@@ -45,11 +69,11 @@ export function LandingPage({
       <p className="muted">Không cần tài khoản · khoảng 3–6 phút</p>
       <button
         type="button"
-        className="btn btn-ghost btn-block"
+        className="linkish"
         aria-expanded={openTrust}
         onClick={() => setOpenTrust((v) => !v)}
       >
-        Không phải báo giá thợ / không thay kiểm sổ
+        {openTrust ? "Ẩn lưu ý" : "Không phải báo giá thợ · không thay kiểm sổ"}
       </button>
       {openTrust ? (
         <div className="card muted">

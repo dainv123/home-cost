@@ -89,10 +89,13 @@ export function parseYear(raw: string): number | "empty" | null {
 
 export function metadataErrors(answers: Answers): FieldErrors {
   const errors: FieldErrors = {};
-  if (!answers.houseType) errors.houseType = "Chọn loại nhà.";
-  if (!answers.city) errors.city = "Chọn thành phố.";
+  if (!answers.houseType) errors.houseType = "Hãy chọn loại nhà đang xem.";
+  if (!answers.city) errors.city = "Hãy chọn thành phố của căn nhà.";
   if (parseArea(answers.areaM2) === null) {
-    errors.areaM2 = "Nhập diện tích lớn hơn 0 và không quá 500 m².";
+    errors.areaM2 =
+      answers.areaM2.trim() === ""
+        ? "Điền diện tích sử dụng ước tính (m²)."
+        : "Diện tích cần lớn hơn 0 và không quá 500 m².";
   }
   return errors;
 }

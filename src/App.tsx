@@ -16,11 +16,42 @@ import { LandingPage } from "./screens/LandingPage";
 import { ResultPage } from "./screens/ResultPage";
 import type { HouseType } from "./data/catalog";
 
-type Screen = "landing" | "context" | "inspect" | "result";
+type Screen = "landing" | "context" | "inspect" | "result" | "loading";
+
+type Draft = {
+  screen: Screen;
+  answers: Answers;
+  groupIndex: number;
+  contextAttempted: boolean;
+};
+
+const DRAFT_KEY = "hc_draft_v1";
 
 function readQ(): string | null {
   const q = new URLSearchParams(window.location.search).get("q");
   return q && q.length > 0 ? q : null;
+}
+
+function loadDraft(): Draft | null {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as Draft;
+  } catch {
+    return null;
+  }
+}
+
+function saveDraft(draft: Draft) {
+  try {
+    if (draft.screen === "landing") {
+      sessionStorage.removeItem(DRAFT_KEY);
+      return;
+    }
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+  } catch {
+    /* ignore */
+  }
 }
 
 export function App() {
@@ -30,20 +61,46 @@ export function App() {
   const [contextAttempted, setContextAttempted] = useState(false);
   const [groupIndex, setGroupIndex] = useState(0);
   const [completeTracked, setCompleteTracked] = useState(false);
+  const [online, setOnline] = useState(
+    typeof navigator === "undefined" ? true : navigator.onLine,
+  );
+  const [resumeOffer, setResumeOffer] = useState<Draft | null>(null);
+
+  useEffect(() => {
+    const on = () => setOnline(true);
+    const off = () => setOnline(false);
+    window.addEventListener("online", on);
+    window.addEventListener("offline", off);
+    return () => {
+      window.removeEventListener("online", on);
+      window.removeEventListener("offline", off);
+    };
+  }, []);
 
   useEffect(() => {
     const q = readQ();
-    if (!q) return;
-    const decoded = decodeShare(q);
-    if (decoded) {
-      setAnswers(decoded);
-      setScreen("result");
+    if (q) {
+      const decoded = decodeShare(q);
+      if (decoded) {
+        setAnswers(decoded);
+        setScreen("result");
+        return;
+      }
+      setBrokenLink(true);
+      setScreen("landing");
+      window.history.replaceState({}, "", window.location.pathname);
       return;
     }
-    setBrokenLink(true);
-    setScreen("landing");
-    window.history.replaceState({}, "", window.location.pathname);
+    const draft = loadDraft();
+    if (draft && draft.screen !== "landing" && draft.screen !== "loading") {
+      setResumeOffer(draft);
+    }
   }, []);
+
+  useEffect(() => {
+    if (screen === "loading") return;
+    saveDraft({ screen, answers, groupIndex, contextAttempted });
+  }, [screen, answers, groupIndex, contextAttempted]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -70,7 +127,10 @@ export function App() {
 
   function handleChange(next: Answers) {
     let merged = next;
-    if (next.houseType !== answers.houseType && (next.houseType === "apartment" || next.houseType === "townhouse")) {
+    if (
+      next.houseType !== answers.houseType &&
+      (next.houseType === "apartment" || next.houseType === "townhouse")
+    ) {
       merged = onHouseTypeChange(answers, next.houseType as HouseType);
       merged = {
         ...merged,
@@ -85,18 +145,36 @@ export function App() {
     setAnswers(merged);
   }
 
+  function startFresh() {
+    setBrokenLink(false);
+    setContextAttempted(false);
+    setGroupIndex(0);
+    setCompleteTracked(false);
+    setAnswers(emptyAnswers());
+    setResumeOffer(null);
+    sessionStorage.removeItem(DRAFT_KEY);
+    setScreen("context");
+  }
+
+  function resumeDraft(draft: Draft) {
+    setAnswers(draft.answers);
+    setGroupIndex(draft.groupIndex);
+    setContextAttempted(draft.contextAttempted);
+    setResumeOffer(null);
+    setScreen(draft.screen === "loading" ? "inspect" : draft.screen);
+  }
+
   const body =
     screen === "landing" ? (
       <LandingPage
         brokenLink={brokenLink}
-        onStart={() => {
-          setBrokenLink(false);
-          setContextAttempted(false);
-          setGroupIndex(0);
-          setCompleteTracked(false);
-          setAnswers(emptyAnswers());
-          setScreen("context");
+        resumeOffer={!!resumeOffer}
+        onResume={() => resumeOffer && resumeDraft(resumeOffer)}
+        onDiscardResume={() => {
+          setResumeOffer(null);
+          sessionStorage.removeItem(DRAFT_KEY);
         }}
+        onStart={startFresh}
       />
     ) : screen === "context" ? (
       <ContextPage
@@ -106,7 +184,10 @@ export function App() {
         onChange={handleChange}
         onContinue={() => {
           setContextAttempted(true);
-          if (!contextReady(answers)) return;
+          if (!contextReady(answers)) {
+            document.getElementById("city-group")?.focus();
+            return;
+          }
           setGroupIndex(0);
           setScreen("inspect");
         }}
@@ -119,14 +200,15 @@ export function App() {
         onChange={setAnswers}
         onGroupIndex={setGroupIndex}
         onFinish={() => {
-          setScreen("result");
-          if (isCompleter(answers)) {
-            const url = new URL(window.location.href);
-            // keep path clean until share
-            window.history.replaceState({}, "", url.pathname);
-          }
+          setScreen("loading");
+          window.setTimeout(() => setScreen("result"), 280);
         }}
       />
+    ) : screen === "loading" ? (
+      <div className="loading-panel" role="status" aria-live="polite">
+        <p className="brand">Đang tính khoảng…</p>
+        <p className="muted">Dựa trên checklist bạn vừa chọn.</p>
+      </div>
     ) : (
       <ResultPage
         answers={answers}
@@ -139,11 +221,21 @@ export function App() {
           setCompleteTracked(false);
           setGroupIndex(0);
           setContextAttempted(false);
+          sessionStorage.removeItem(DRAFT_KEY);
           window.history.replaceState({}, "", window.location.pathname);
           setScreen("landing");
         }}
       />
     );
 
-  return <div className="app-shell">{body}</div>;
+  return (
+    <div className="app-shell">
+      {!online ? (
+        <div className="banner banner-offline" role="status" style={{ marginBottom: 12 }}>
+          Bạn đang offline. Vẫn tính được trên máy này; chia sẻ link cần mạng.
+        </div>
+      ) : null}
+      {body}
+    </div>
+  );
 }
