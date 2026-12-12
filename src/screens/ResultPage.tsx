@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { GROUP_LABEL, type ItemGroup } from "../data/catalog";
+import { QuoteCompareSheet } from "../components/QuoteCompareSheet";
 import { Sheet } from "../components/Sheet";
 import { estimate, formatTrieu } from "../engine/estimate";
 import { isCompleter, remainingCount, type Answers } from "../engine/formRules";
@@ -34,9 +35,6 @@ export function ResultPage({
   const [toast, setToast] = useState<string | null>(null);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [actionOpen, setActionOpen] = useState(false);
-  const [quoteTotal, setQuoteTotal] = useState("");
-  const [quoteNote, setQuoteNote] = useState("");
-  const [quoteBand, setQuoteBand] = useState<string | null>(null);
   const [action, setAction] = useState<ActionChip | null>(null);
   const [actionDetail, setActionDetail] = useState("");
   const [actionErr, setActionErr] = useState<string | null>(null);
@@ -64,24 +62,6 @@ export function ResultPage({
       track("result_share_copy", { method: "fallback" });
       setToast("Không sao chép tự động được — dùng ô bên dưới");
     }
-  }
-
-  function compareQuote() {
-    const n = Number(String(quoteTotal).replace(/[^0-9]/g, ""));
-    if (!Number.isFinite(n) || n <= 0) return;
-    const mid = (result.p25Vnd + result.p75Vnd) / 2;
-    let band = "inside";
-    if (n < result.p25Vnd) band = "below";
-    else if (n > result.p75Vnd) band = "above";
-    const pct = mid > 0 ? Math.round(((n - mid) / mid) * 100) : 0;
-    setQuoteBand(
-      band === "inside"
-        ? "Nằm trong khoảng ước tính từ checklist của bạn."
-        : band === "below"
-          ? `Thấp hơn mức giữa khoảng ${Math.abs(pct)}%. Nên hỏi thợ đã gồm phá dỡ, chống thấm, xà bần chưa.`
-          : `Cao hơn mức giữa khoảng ${Math.abs(pct)}%. Nên hỏi rõ vật tư, bảo hành và hạng mục dễ phát sinh.`,
-    );
-    track("quote_compare_submit", { quoteTotal: n, vsBand: band });
   }
 
   function submitAction() {
@@ -269,31 +249,11 @@ export function ResultPage({
       </p>
 
       {quoteOpen ? (
-        <Sheet title="So với báo giá thợ" onClose={() => setQuoteOpen(false)}>
-          <div className="field">
-            <label htmlFor="quote">Tổng báo giá thợ (đồng)</label>
-            <input
-              id="quote"
-              inputMode="numeric"
-              value={quoteTotal}
-              onChange={(e) => setQuoteTotal(e.target.value)}
-              placeholder="Ví dụ: 120000000"
-            />
-          </div>
-          <div className="field">
-            <label htmlFor="qnote">Ghi chú (không bắt buộc)</label>
-            <input id="qnote" value={quoteNote} onChange={(e) => setQuoteNote(e.target.value)} />
-          </div>
-          <button
-            type="button"
-            className="btn btn-primary btn-block"
-            disabled={!quoteTotal || Number(String(quoteTotal).replace(/[^0-9]/g, "")) <= 0}
-            onClick={compareQuote}
-          >
-            So sánh
-          </button>
-          {quoteBand ? <p className="card muted">{quoteBand}</p> : null}
-        </Sheet>
+        <QuoteCompareSheet
+          result={result}
+          onClose={() => setQuoteOpen(false)}
+          onToast={setToast}
+        />
       ) : null}
 
       {actionOpen ? (
