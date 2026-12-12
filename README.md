@@ -1,18 +1,31 @@
 # home-cost
 
-Product discovery in progress for a **post-viewing / pre-deposit** repair-cost helper (Hà Nội / TP.HCM).
+Checklist ngắn và **khoảng chi phí sửa** căn đang xem tại Hà Nội / TP.HCM, **trước đặt cọc**.
 
-The previous web app source was removed pending research → UX → implementation (see `docs/research/`).
+Không báo giá thợ. Không thay kiểm định / kiểm sổ. Không thu email, SĐT, CCCD.
 
-## Phase 1 research
+## Docs
 
-- `docs/research/market-research.md`
-- `docs/research/user-behavior.md`
-- `docs/research/competitor-analysis.md`
-- `docs/research/product-hypotheses.md`
+- Research: `docs/research/`
+- UX: `docs/ux/`
+- Agent rules: `.cursor/rules/product-discovery.mdc`
 
-## Agent rules
+## Develop
 
-See `.cursor/rules/product-discovery.mdc`.
+```bash
+npm install
+npm test
+npm run typecheck
+npm run build
+npm run dev   # http://127.0.0.1:5173
+```
 
-App implementation resumes only after Phase 2 UX specs are approved.
+Đơn giá tái sử dụng từ catalog có URL nguồn (HN/HCM). Sai số lớn.
+
+## Deploy
+
+Cloudflare Worker static assets (`wrangler.toml` → `dist/`).
+
+```bash
+npm run deploy
+```
