@@ -93,23 +93,27 @@ Diện tích sử dụng ~ [___] m²
 Kiểm tra nhanh · 40%
 Nhóm 2/4 · Điện & nước
 ────────────────────
-Aptomat / ổ cắm   ( ) OK  ( ) Nhẹ  ( ) Nặng  ( ) Không rõ
+[icon] Aptomat / ổ cắm
+       [ Cách chấm ▾ ]   ← optional per-item criteria
+( ) Ổn  ( ) Nhẹ  ( ) Nặng  ( ) Chưa rõ
 Áp lực / thoát nước ...
 [ Đánh dấu cả nhóm: OK ]
 [ ← ]  [ Tiếp ]
 ```
 
 **Interactions:**
-- One question row = label + 4 mutually exclusive choices.  
+- One question row = icon + label + 4 mutually exclusive choices.  
+- **Cách chấm** (toggle, default collapsed): shows observable criteria for Ổn / Nhẹ / Nặng / Chưa rõ + “nên nhờ thợ/kỹ sư” threshold.  
+- Criteria prefer measurable cues (mm crack width, dry vs damp stain, area, recurrence after rain). Research-backed themes cited; numeric thresholds marked **Assumption** when not in `docs/research`.  
 - “Không rõ” counts toward completion as answered for completer math (**Decision** — treats honesty better than forcing fake OK).  
 - Completer = ≥80% items have a choice including skip.  
 - Soft modal if tapping result early: “Thiếu N hạng mục — tiếp tục hoặc xem tạm (độ tin cậy thấp).” Default prefer continue.
 
 **Severity meaning (copy, not color-only):**
-- OK = không thấy vấn đề  
-- Nhẹ = sửa nhỏ / thẩm mỹ  
-- Nặng = có thể tốn kém hoặc cần thợ/kiểm định  
-- Không rõ = chưa kiểm tra được  
+- Ổn = không thấy vấn đề theo tiêu chí mục đó  
+- Nhẹ = hư nhỏ / thẩm mỹ, vẫn quan sát được giới hạn  
+- Nặng = lan rộng, đang hoạt động, hoặc có dấu hiệu cần thợ/kiểm định  
+- Chưa rõ = chưa kiểm tra được  
 
 ---
 

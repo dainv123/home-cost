@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { GROUP_LABEL, type ItemId, type Severity } from "../data/catalog";
+import { GUIDE_INTRO, SEVERITY_GUIDE } from "../data/severityGuide";
 import { ItemIllustration } from "../components/ItemIllustration";
 import { answeredPct, groupsFor, type Answers } from "../engine/formRules";
 import { track } from "../analytics/track";
@@ -9,6 +11,13 @@ const SEV: { id: Severity; label: string; hint: string }[] = [
   { id: "heavy", label: "Nặng", hint: "Có thể tốn kém" },
   { id: "skip", label: "Chưa rõ", hint: "Chưa kiểm tra được" },
 ];
+
+const LEVEL_COPY: Record<"none" | "light" | "heavy" | "skip", string> = {
+  none: "Ổn",
+  light: "Nhẹ",
+  heavy: "Nặng",
+  skip: "Chưa rõ",
+};
 
 export function InspectPage({
   answers,
@@ -28,6 +37,7 @@ export function InspectPage({
   const groups = groupsFor(answers.houseType);
   const current = groups[groupIndex];
   const pct = answeredPct(answers);
+  const [openGuideId, setOpenGuideId] = useState<ItemId | null>(null);
 
   if (!current) {
     return (
@@ -65,6 +75,7 @@ export function InspectPage({
   function goNext() {
     if (!currentComplete) return;
     track("inspect_group_complete", { groupId: current.g });
+    setOpenGuideId(null);
     if (groupIndex < groups.length - 1) {
       onGroupIndex(groupIndex + 1);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -74,12 +85,17 @@ export function InspectPage({
   }
 
   function goPrev() {
+    setOpenGuideId(null);
     if (groupIndex === 0) {
       onBack();
       return;
     }
     onGroupIndex(groupIndex - 1);
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function toggleGuide(id: ItemId) {
+    setOpenGuideId((prev) => (prev === id ? null : id));
   }
 
   return (
@@ -107,20 +123,64 @@ export function InspectPage({
         {GROUP_LABEL[current.g]}
       </h1>
       <p className="muted">
-        Đã chọn {currentDone}/{current.items.length} mục trong nhóm này
+        Đã chọn {currentDone}/{current.items.length} mục trong nhóm này. Bấm “Cách chấm” nếu chưa rõ Ổn /
+        Nhẹ / Nặng.
       </p>
 
       <div className="card">
         {current.items.map((item) => {
           const sev = answers.severityByItemId[item.id];
+          const guide = SEVERITY_GUIDE[item.id];
+          const open = openGuideId === item.id;
           return (
             <div className="item-row" key={item.id}>
               <div className="item-head">
                 <ItemIllustration id={item.id} />
-                <div className="item-label" id={`item-${item.id}`}>
-                  {item.label}
+                <div className="item-label-col">
+                  <div className="item-label" id={`item-${item.id}`}>
+                    {item.label}
+                  </div>
+                  <button
+                    type="button"
+                    className="guide-toggle"
+                    aria-expanded={open}
+                    aria-controls={`guide-${item.id}`}
+                    onClick={() => toggleGuide(item.id)}
+                  >
+                    {open ? "Ẩn cách chấm" : "Cách chấm"}
+                  </button>
                 </div>
               </div>
+
+              {open ? (
+                <div
+                  className="item-guide"
+                  id={`guide-${item.id}`}
+                  role="region"
+                  aria-label={`Cách chấm: ${item.label}`}
+                >
+                  <p className="muted" style={{ margin: 0 }}>
+                    {GUIDE_INTRO}
+                  </p>
+                  <ul className="guide-levels">
+                    {(["none", "light", "heavy", "skip"] as const).map((level) => (
+                      <li key={level}>
+                        <strong>{LEVEL_COPY[level]}</strong>
+                        <span>{guide[level]}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="banner" role="status" style={{ margin: 0 }}>
+                    {guide.proCheck}
+                  </p>
+                  <p className="guide-source muted">
+                    {guide.source === "research"
+                      ? `Nguồn định hướng: research (${guide.cite ?? "docs/research"}). Ngưỡng số là Assumption.`
+                      : "Tiêu chí chi tiết: Assumption (chưa có ngưỡng đo trong research) — dùng để thống nhất cách chấm."}
+                  </p>
+                </div>
+              ) : null}
+
               <div className="sev-grid" role="group" aria-labelledby={`item-${item.id}`}>
                 {SEV.map((opt) => (
                   <button
