@@ -17,27 +17,41 @@ export function ContextPage({
 }) {
   const errors = metadataErrors(answers);
   const areaNum = Number(String(answers.areaM2).replace(",", "."));
-  const areaWarn =
-    Number.isFinite(areaNum) && (areaNum < 10 || areaNum > 500) && areaNum > 0;
+  const areaWarn = Number.isFinite(areaNum) && ((areaNum > 0 && areaNum < 10) || areaNum > 500);
 
   return (
     <div className="stack">
       <div className="topbar">
         <span className="brand">Ước tính sửa nhà</span>
-        <button type="button" className="btn btn-ghost" onClick={onBack}>Về trang đầu</button>
+        <button type="button" className="btn btn-ghost" onClick={onBack}>
+          Về trang đầu
+        </button>
       </div>
       <p className="meta">Bước 1/2 · Nhà đang xem</p>
-      <h1 className="display" style={{ fontSize: "1.6rem" }}>Thông tin căn</h1>
+      <h1 className="display" style={{ fontSize: "1.55rem" }}>
+        Thông tin căn
+      </h1>
       <p className="lede">Chỉ vài ô để chọn bảng đơn giá — rồi tới kiểm tra nhanh.</p>
 
       <div className="card stack">
         <div>
-          <p style={{ fontWeight: 600, margin: "0 0 8px" }}>Thành phố</p>
-          <div className="choice-grid">
-            {([
-              ["hn", "Hà Nội"],
-              ["hcm", "TP.HCM"],
-            ] as const).map(([id, label]) => (
+          <p id="city-label" style={{ fontWeight: 650, margin: "0 0 8px" }}>
+            Thành phố
+          </p>
+          <div
+            id="city-group"
+            className="choice-grid"
+            role="group"
+            tabIndex={-1}
+            aria-labelledby="city-label"
+            aria-describedby={attempted && errors.city ? "city-err" : undefined}
+          >
+            {(
+              [
+                ["hn", "Hà Nội"],
+                ["hcm", "TP.HCM"],
+              ] as const
+            ).map(([id, label]) => (
               <button
                 key={id}
                 type="button"
@@ -49,16 +63,24 @@ export function ContextPage({
               </button>
             ))}
           </div>
-          {attempted && errors.city ? <p className="err">{errors.city}</p> : null}
+          {attempted && errors.city ? (
+            <p id="city-err" className="err" role="alert">
+              {errors.city}
+            </p>
+          ) : null}
         </div>
 
         <div>
-          <p style={{ fontWeight: 600, margin: "0 0 8px" }}>Loại nhà</p>
-          <div className="choice-grid">
-            {([
-              ["townhouse", "Nhà phố / thổ cư"],
-              ["apartment", "Chung cư"],
-            ] as const).map(([id, label]) => (
+          <p id="type-label" style={{ fontWeight: 650, margin: "0 0 8px" }}>
+            Loại nhà
+          </p>
+          <div className="choice-grid" role="group" aria-labelledby="type-label">
+            {(
+              [
+                ["townhouse", "Nhà phố / thổ cư"],
+                ["apartment", "Chung cư"],
+              ] as const
+            ).map(([id, label]) => (
               <button
                 key={id}
                 type="button"
@@ -70,43 +92,55 @@ export function ContextPage({
               </button>
             ))}
           </div>
-          {attempted && errors.houseType ? <p className="err">{errors.houseType}</p> : null}
+          {attempted && errors.houseType ? (
+            <p className="err" role="alert">
+              {errors.houseType}
+            </p>
+          ) : null}
         </div>
 
         <div className="field">
-          <label htmlFor="area">Diện tích sử dụng ~ (m²)</label>
+          <label htmlFor="area">Diện tích sử dụng ước tính (m²)</label>
           <input
             id="area"
             inputMode="decimal"
             value={answers.areaM2}
             onChange={(e) => onChange({ ...answers, areaM2: e.target.value })}
             aria-invalid={attempted && !!errors.areaM2}
+            aria-describedby={attempted && errors.areaM2 ? "area-err" : areaWarn ? "area-warn" : undefined}
           />
-          {attempted && errors.areaM2 ? <p className="err">{errors.areaM2}</p> : null}
+          {attempted && errors.areaM2 ? (
+            <p id="area-err" className="err" role="alert">
+              {errors.areaM2}
+            </p>
+          ) : null}
           {areaWarn && !errors.areaM2 ? (
-            <p className="muted">Diện tích bất thường — bạn vẫn có thể tiếp tục nếu đúng.</p>
+            <p id="area-warn" className="muted">
+              Diện tích hơi bất thường. Nếu đúng thực tế thì bạn vẫn có thể tiếp tục.
+            </p>
           ) : null}
         </div>
 
         <div className="field">
-          <label htmlFor="note">Ghi chú căn (tuỳ chọn)</label>
+          <label htmlFor="note">Ghi chú căn (không bắt buộc)</label>
           <input
             id="note"
             value={answers.note}
             maxLength={80}
-            placeholder="VD: Nhà hẻm Q.3"
+            placeholder="Ví dụ: Nhà hẻm Quận 3"
             onChange={(e) => onChange({ ...answers, note: e.target.value })}
           />
         </div>
 
         {answers.houseType === "townhouse" ? (
-          <label className="row" style={{ gap: 10 }}>
+          <label className="row" style={{ gap: 12, minHeight: 44 }}>
             <input
               type="checkbox"
               checked={answers.alleyUnder3m}
               onChange={(e) => onChange({ ...answers, alleyUnder3m: e.target.checked })}
+              style={{ width: 20, height: 20 }}
             />
-            Hẻm hẹp hơn 3 m (ảnh hưởng vận chuyển vật tư)
+            <span>Hẻm hẹp hơn 3 m (có thể làm chi phí vận chuyển cao hơn)</span>
           </label>
         ) : null}
       </div>
@@ -115,7 +149,10 @@ export function ContextPage({
         type="button"
         className="btn btn-primary btn-block"
         onClick={() => {
-          track("context_submit", { city: answers.city || null, houseType: answers.houseType || null });
+          track("context_submit", {
+            city: answers.city || null,
+            houseType: answers.houseType || null,
+          });
           onContinue();
         }}
       >
