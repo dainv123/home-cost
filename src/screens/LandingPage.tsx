@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { track } from "../analytics/track";
+import { SITE_NAME } from "../../site.config";
 
 export function LandingPage({
   brokenLink,
@@ -49,7 +50,7 @@ export function LandingPage({
         </div>
       ) : null}
       <p className="meta">Hà Nội / TP.HCM · nhà cũ</p>
-      <p className="brand">Ước tính sửa nhà</p>
+      <p className="brand">{SITE_NAME}</p>
       <h1 id="main" className="display" tabIndex={-1}>
         Khoảng chi phí sửa trước khi đặt cọc
       </h1>
@@ -81,6 +82,46 @@ export function LandingPage({
           Không thay khảo sát thợ, kiểm định kết cấu, hay kiểm tra pháp lý trước đặt cọc.
         </div>
       ) : null}
+
+      <section className="seo-block" aria-labelledby="seo-how">
+        <h2 id="seo-how">Cách ước khoảng chi phí sửa nhà cũ trước đặt cọc</h2>
+        <p>
+          Sau khi xem nhà, nhiều người còn phân vân tiền sửa trước khi đặt cọc. {SITE_NAME} giúp bạn
+          đánh dấu những gì đã thấy (nứt, thấm, điện nước, hoàn thiện), rồi nhận{" "}
+          <strong>khoảng thấp–cao</strong> theo đơn giá tham khảo công bố cho Hà Nội / TP.HCM — không
+          phải báo giá thợ.
+        </p>
+        <ol className="seo-steps">
+          <li>Chọn thành phố, quận gần đúng, điều kiện vào nhà và diện tích.</li>
+          <li>Chấm nhanh các hạng mục: Ổn / Nhẹ / Nặng / Chưa rõ.</li>
+          <li>Xem khoảng tiền, sao chép link gửi người thân hoặc môi giới.</li>
+        </ol>
+      </section>
+
+      <section className="seo-block" aria-labelledby="seo-check">
+        <h2 id="seo-check">Checklist xem nhà cũ nên để ý</h2>
+        <p>
+          Khi xem nhà trước đặt cọc, các checklist công khai thường nhắc: xem đủ ánh sáng (và sau mưa
+          nếu được); chú ý nứt chéo / nghiêng; thấm trần–chân tường; mái dột; tủ điện–ổ cắm; áp lực và
+          thoát nước; sơn–sàn–cửa; khu bếp/WC. Ứng dụng gom các mục đó thành checklist ngắn để ra khoảng
+          tiền tham khảo.
+        </p>
+        <p>
+          <a href="/huong-dan-checklist.html">Đọc hướng dẫn checklist chi tiết</a>
+        </p>
+      </section>
+
+      <section className="seo-block" aria-labelledby="seo-faq">
+        <h2 id="seo-faq">Câu hỏi thường gặp</h2>
+        <h3>Đây có phải báo giá thợ không?</h3>
+        <p>Không. Đây là khoảng tham khảo từ checklist và đơn giá công bố trên web.</p>
+        <h3>Ứng dụng hỗ trợ những thành phố nào?</h3>
+        <p>Hà Nội và TP.HCM — nơi đang có bảng đơn giá tham khảo trong ứng dụng.</p>
+        <h3>Có cần tạo tài khoản không?</h3>
+        <p>Không. Làm trên trình duyệt, không thu email hay số điện thoại để dùng checklist.</p>
+        <h3>Có thay kiểm sổ / kiểm định không?</h3>
+        <p>Không. Pháp lý và khảo sát kỹ thuật vẫn do bạn tự làm hoặc thuê chuyên môn.</p>
+      </section>
     </div>
   );
 }

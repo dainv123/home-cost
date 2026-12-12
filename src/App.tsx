@@ -12,6 +12,7 @@ import {
 import type { HouseType } from "./data/catalog";
 import { DISTRICTS, isSupportedCity } from "./data/locations";
 import { decodeShare } from "./engine/share";
+import { DocumentHead } from "./seo/DocumentHead";
 import { ContextPage } from "./screens/ContextPage";
 import { InspectPage } from "./screens/InspectPage";
 import { LandingPage } from "./screens/LandingPage";
@@ -242,8 +243,12 @@ export function App() {
       />
     );
 
+  // Share links (?q=) and on-screen results carry personal checklist state — never index.
+  const robotsMode = readQ() || screen === "result" ? "noindex" : "index";
+
   return (
     <div className="app-shell">
+      <DocumentHead mode={robotsMode} />
       {!online ? (
         <div className="banner banner-offline" role="status" style={{ marginBottom: 12 }}>
           Bạn đang offline. Vẫn tính được trên máy này; chia sẻ link cần mạng.

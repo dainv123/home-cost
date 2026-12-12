@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ước tính sửa nhà">
+  <rect width="64" height="64" rx="14" fill="#f2eee5"/>
+  <path fill="#0d5244" d="M32 10
+    C33.1 21.2 42.8 30.9 54 32
+    C42.8 33.1 33.1 42.8 32 54
+    C30.9 42.8 21.2 33.1 10 32
+    C21.2 30.9 30.9 21.2 32 10Z"/>
+</svg>
