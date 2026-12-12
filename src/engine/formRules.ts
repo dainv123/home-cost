@@ -1,20 +1,31 @@
 import { GROUP_ORDER, ITEMS, type City, type HouseType, type ItemId, type Severity } from "../data/catalog";
+import type { AccessKind } from "../data/locations";
 
 export type Answers = {
   houseType: HouseType | "";
   city: City | "";
+  districtId: string;
+  access: AccessKind;
   areaM2: string;
   note: string;
   wcCount: string;
   floorCount: string;
+  /** Derived from access===alley for share/engine back-compat. */
   alleyUnder3m: boolean;
   yearBuilt: string;
   severityByItemId: Partial<Record<ItemId, Severity>>;
+  // Optional buyer situation (Hoàn cảnh) — all skippable
+  purpose: "" | "live" | "rent" | "resell";
+  budgetBand: "" | "tight" | "ok" | "flex" | "unknown";
+  timeline: "" | "asap" | "months" | "flexible" | "unknown";
+  dealStage: "" | "negotiating" | "deposited" | "undecided";
 };
 
 export const emptyAnswers = (): Answers => ({
   houseType: "",
   city: "",
+  districtId: "",
+  access: "",
   areaM2: "",
   note: "",
   wcCount: "1",
@@ -22,6 +33,10 @@ export const emptyAnswers = (): Answers => ({
   alleyUnder3m: false,
   yearBuilt: "",
   severityByItemId: {},
+  purpose: "",
+  budgetBand: "",
+  timeline: "",
+  dealStage: "",
 });
 
 export function itemVisible(
@@ -53,11 +68,19 @@ export function onHouseTypeChange(answers: Answers, houseType: HouseType): Answe
   return applyNaForHidden({
     ...answers,
     houseType,
-    alleyUnder3m: houseType === "apartment" ? false : answers.alleyUnder3m,
+    alleyUnder3m: houseType === "apartment" ? false : answers.access === "alley",
   });
 }
 
-export type FieldErrors = Partial<Record<"houseType" | "city" | "areaM2", string>>;
+export function withAccess(answers: Answers, access: AccessKind): Answers {
+  return {
+    ...answers,
+    access,
+    alleyUnder3m: answers.houseType === "townhouse" && access === "alley",
+  };
+}
+
+export type FieldErrors = Partial<Record<"houseType" | "city" | "areaM2" | "districtId" | "access", string>>;
 
 const AREA_MAX = 500;
 
@@ -90,7 +113,13 @@ export function parseYear(raw: string): number | "empty" | null {
 export function metadataErrors(answers: Answers): FieldErrors {
   const errors: FieldErrors = {};
   if (!answers.houseType) errors.houseType = "Hãy chọn loại nhà đang xem.";
-  if (!answers.city) errors.city = "Hãy chọn thành phố của căn nhà.";
+  if (!answers.city) errors.city = "Hãy chọn thành phố / khu vực của căn nhà.";
+  if ((answers.city === "hn" || answers.city === "hcm") && !answers.districtId) {
+    errors.districtId = "Chọn quận / khu vực gần đúng (không đổi bảng đơn giá theo quận).";
+  }
+  if (!answers.access) {
+    errors.access = "Chọn điều kiện tiếp cận / vận chuyển.";
+  }
   if (parseArea(answers.areaM2) === null) {
     errors.areaM2 =
       answers.areaM2.trim() === ""

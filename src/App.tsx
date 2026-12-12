@@ -134,11 +134,10 @@ export function App() {
       merged = onHouseTypeChange(answers, next.houseType as HouseType);
       merged = {
         ...merged,
-        areaM2: next.areaM2,
-        note: next.note,
-        city: next.city,
-        alleyUnder3m: next.houseType === "apartment" ? false : next.alleyUnder3m,
+        ...next,
         severityByItemId: { ...merged.severityByItemId, ...next.severityByItemId },
+        alleyUnder3m:
+          next.houseType === "apartment" ? false : next.access === "alley" || next.alleyUnder3m,
       };
       merged = onHouseTypeChange(merged, next.houseType as HouseType);
     }

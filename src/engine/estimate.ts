@@ -4,11 +4,18 @@ import {
   MAINTENANCE_BUFFER_FACTOR,
   SEVERITY_FACTOR,
   WC_M2,
-  type City,
   type ItemGroup,
   type ItemId,
   type Severity,
 } from "../data/catalog";
+import {
+  accessCoeff,
+  cityLabel,
+  districtLabel,
+  isProxyCity,
+  PROXY_WIDEN,
+  rateCityFor,
+} from "../data/locations";
 import {
   parseArea,
   parseFloor,
@@ -23,6 +30,15 @@ export type LineRange = { id: ItemId; group: ItemGroup; label: string; p25: numb
 
 export type Confidence = "low" | "medium" | "high";
 
+export type LocationEffect = {
+  rateCityLabel: string;
+  proxy: boolean;
+  accessLabel: string;
+  accessFactor: number;
+  widenApplied: boolean;
+  notes: string[];
+};
+
 export type EstimateResult = {
   p25Vnd: number;
   p75Vnd: number;
@@ -35,6 +51,7 @@ export type EstimateResult = {
   groupTotals: { group: ItemGroup; p25: number; p75: number }[];
   usedMaintenanceBuffer: boolean;
   proInspectIds: ItemId[];
+  location: LocationEffect;
 };
 
 function yearCoeff(year: number | "empty"): number {
@@ -42,11 +59,6 @@ function yearCoeff(year: number | "empty"): number {
   if (year < 1980) return 1.12;
   if (year <= 1999) return 1.06;
   if (year <= 2015) return 1.02;
-  return 1;
-}
-
-function alleyCoeff(answers: Answers): number {
-  if (answers.houseType === "townhouse" && answers.alleyUnder3m) return 1.08;
   return 1;
 }
 
@@ -82,8 +94,29 @@ function moneySeverity(sev: Severity | undefined): "none" | "light" | "heavy" | 
   return null;
 }
 
+function accessLabel(answers: Answers): string {
+  switch (answers.access) {
+    case "easy":
+      return "Dễ tiếp cận";
+    case "alley":
+      return "Hẻm hẹp / khó xe (+~10% Assumption trong dải 8–15%)";
+    case "restricted":
+      return "Hạn chế giờ xe / nội quy (+~6% Assumption)";
+    case "unknown":
+      return "Chưa rõ điều kiện tiếp cận";
+    case "":
+      return "—";
+    default: {
+      const _n: never = answers.access;
+      return _n;
+    }
+  }
+}
+
 export function estimate(answers: Answers): EstimateResult {
-  const city = answers.city as City;
+  const rateCity = rateCityFor(answers.city);
+  const proxy = isProxyCity(answers.city);
+  const aCoeff = accessCoeff(answers.access);
   const y = parseYear(answers.yearBuilt) ?? "empty";
   const lines: LineRange[] = [];
   let skipCount = 0;
@@ -108,8 +141,8 @@ export function estimate(answers: Answers): EstimateResult {
     if (!item.money) continue;
     const factor = SEVERITY_FACTOR[ms];
     const qty = qtyFor(item.id, answers);
-    const rate = item.rates[city];
-    const light = yearCoeff(y) * alleyCoeff(answers) * floorCoeff(answers, item.id);
+    const rate = item.rates[rateCity];
+    const light = yearCoeff(y) * aCoeff * floorCoeff(answers, item.id);
     let p25 = qty * rate.p25 * factor * light;
     let p75 = qty * rate.p75 * factor * light;
     if (structural && item.structuralFlag && ms === "heavy") {
@@ -122,9 +155,9 @@ export function estimate(answers: Answers): EstimateResult {
   if (lines.length === 0) {
     const area = parseArea(answers.areaM2) ?? 0;
     const paint = ITEMS.find((i) => i.id === "17")!;
-    const rate = paint.rates[city];
-    const p25 = area * rate.p25 * MAINTENANCE_BUFFER_FACTOR;
-    const p75 = area * rate.p75 * MAINTENANCE_BUFFER_FACTOR;
+    const rate = paint.rates[rateCity];
+    const p25 = area * rate.p25 * MAINTENANCE_BUFFER_FACTOR * aCoeff;
+    const p75 = area * rate.p75 * MAINTENANCE_BUFFER_FACTOR * aCoeff;
     lines.push({
       id: "17",
       group: "finish",
@@ -145,6 +178,16 @@ export function estimate(answers: Answers): EstimateResult {
   let p25 = mid - halfRms;
   let p75 = mid + halfRms;
   if (p25 < 0) p25 = 0;
+
+  let widenApplied = false;
+  if (proxy) {
+    const m = (p25 + p75) / 2 || mid;
+    p25 = Math.max(0, p25 * (1 - PROXY_WIDEN));
+    p75 = p75 * (1 + PROXY_WIDEN);
+    if (p25 === 0 && m > 0) p25 = m * (1 - PROXY_WIDEN);
+    widenApplied = true;
+  }
+
   const ratioBeforeCap = p25 > 0 ? p75 / p25 : 0;
   let capped = false;
   if (p25 > 0 && p75 / p25 > CAP_RATIO) {
@@ -167,21 +210,52 @@ export function estimate(answers: Answers): EstimateResult {
   }).length;
   const pct = visibleCount === 0 ? 0 : Math.round((answered / visibleCount) * 100);
   let confidence: Confidence = "medium";
-  if (pct < 80 || skipCount >= 3 || structural) confidence = "low";
-  else if (pct >= 95 && skipCount === 0 && !structural) confidence = "high";
+  if (pct < 80 || skipCount >= 3 || structural || proxy || answers.access === "unknown") {
+    confidence = "low";
+  } else if (pct >= 95 && skipCount === 0 && !structural) {
+    confidence = "high";
+  }
+
+  const notes: string[] = [];
+  const dLabel = districtLabel(answers.city, answers.districtId);
+  if (dLabel) {
+    notes.push(
+      `Khu vực bạn chọn: ${dLabel}. Không áp hệ số giá theo quận (chưa có bảng đơn giá độc lập).`,
+    );
+  }
+  if (aCoeff !== 1) {
+    notes.push(`Đã nhân hệ số tiếp cận ×${aCoeff} theo điều kiện bạn chọn.`);
+  }
+  if (proxy) {
+    notes.push(
+      `${cityLabel(answers.city)} chưa có bảng đơn giá đã dẫn nguồn — đang dùng proxy ${rateCity === "hn" ? "Hà Nội" : "TP.HCM"} và nới khoảng (Assumption).`,
+    );
+  }
 
   return {
     p25Vnd: Math.round(p25),
     p75Vnd: Math.round(p75),
     ratioBeforeCap,
     capped,
-    citationUrl: CITATION[city],
+    citationUrl: CITATION[rateCity],
     confidence,
-    flags: { structural, uncertain: skipCount > 0 || pct < 100, legal: true },
+    flags: {
+      structural,
+      uncertain: skipCount > 0 || pct < 100 || proxy || answers.access === "unknown",
+      legal: true,
+    },
     lines,
     groupTotals,
     usedMaintenanceBuffer,
     proInspectIds,
+    location: {
+      rateCityLabel: rateCity === "hn" ? "Hà Nội" : "TP.HCM",
+      proxy,
+      accessLabel: accessLabel(answers),
+      accessFactor: aCoeff,
+      widenApplied,
+      notes,
+    },
   };
 }
 

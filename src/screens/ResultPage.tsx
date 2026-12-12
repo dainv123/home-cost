@@ -5,6 +5,11 @@ import { Sheet } from "../components/Sheet";
 import { estimate, formatTrieu } from "../engine/estimate";
 import { isCompleter, remainingCount, type Answers } from "../engine/formRules";
 import { shareUrl } from "../engine/share";
+import {
+  hasSituation,
+  situationSuggestion,
+  splitBeforeMoveIn,
+} from "../engine/situation";
 import { track } from "../analytics/track";
 
 const CONF_LABEL = { low: "Thấp", medium: "Trung bình", high: "Cao" } as const;
@@ -28,6 +33,8 @@ export function ResultPage({
   onFresh: () => void;
 }) {
   const result = useMemo(() => estimate(answers), [answers]);
+  const split = useMemo(() => splitBeforeMoveIn(result, answers), [result, answers]);
+  const sitTip = useMemo(() => situationSuggestion(result, answers), [result, answers]);
   const complete = isCompleter(answers);
   const remaining = remainingCount(answers);
   const [copied, setCopied] = useState(false);
@@ -106,15 +113,78 @@ export function ResultPage({
           {result.flags.structural ? <span className="pill">Nên khảo sát kỹ</span> : null}
         </div>
         <p className="assumptions">
-          Không phải báo giá thợ. Khoảng thấp–cao theo đơn giá web đã dẫn nguồn, mức độ bạn chọn, và giả định vật tư trung bình.
-          Chưa gồm nội thất cao cấp hay phá dỡ nặng nếu bạn không đánh dấu.
+          Không phải báo giá thợ. Khoảng thấp–cao theo đơn giá web đã dẫn nguồn ({result.location.rateCityLabel}
+          {result.location.proxy ? ", proxy" : ""}), mức độ bạn chọn, và giả định vật tư trung bình. Chưa gồm nội thất
+          cao cấp hay phá dỡ nặng nếu bạn không đánh dấu.
         </p>
       </div>
+
+      {result.location.notes.length > 0 ? (
+        <div className="card stack-tight">
+          <p style={{ margin: 0, fontWeight: 700 }}>Vị trí đã ảnh hưởng khoảng thế nào</p>
+          <ul className="ask-list">
+            {result.location.notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+          <p className="muted" style={{ margin: 0 }}>
+            Tiếp cận: {result.location.accessLabel}
+          </p>
+        </div>
+      ) : null}
+
+      {hasSituation(answers) ? (
+        <div className="card stack-tight">
+          <p style={{ margin: 0, fontWeight: 700 }}>Gợi ý theo hoàn cảnh của bạn</p>
+          <p className="muted" style={{ margin: 0 }}>
+            {sitTip}
+          </p>
+        </div>
+      ) : null}
 
       {result.usedMaintenanceBuffer ? (
         <p className="muted">
           Không thấy hạng mục lớn trên checklist — đang hiện đệm bảo trì nhỏ để bạn vẫn có con số tham khảo.
         </p>
+      ) : null}
+
+      {(split.before.length > 0 || split.defer.length > 0) && hasSituation(answers) ? (
+        <div className="card stack">
+          <p style={{ fontWeight: 700, margin: 0 }}>Cần làm trước khi dọn vào</p>
+          {split.before.length === 0 ? (
+            <p className="muted" style={{ margin: 0 }}>
+              Chưa có hạng mục được đánh dấu ưu tiên gấp.
+            </p>
+          ) : (
+            <ul className="list-quiet">
+              {split.before.map((l) => (
+                <li key={l.id}>
+                  <span>{l.label}</span>
+                  <span>
+                    {formatTrieu(l.p25)}–{formatTrieu(l.p75)} tr
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p style={{ fontWeight: 700, margin: 0 }}>Có thể hoãn</p>
+          {split.defer.length === 0 ? (
+            <p className="muted" style={{ margin: 0 }}>
+              Không còn hạng mục nhẹ để hoãn.
+            </p>
+          ) : (
+            <ul className="list-quiet">
+              {split.defer.map((l) => (
+                <li key={l.id}>
+                  <span>{l.label}</span>
+                  <span>
+                    {formatTrieu(l.p25)}–{formatTrieu(l.p75)} tr
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       ) : null}
 
       <div className="actions-col">
@@ -169,8 +239,8 @@ export function ResultPage({
           <summary>Vì sao ra khoảng này?</summary>
           <div className="stack" style={{ marginTop: 10 }}>
             <p className="muted" style={{ margin: 0 }}>
-              Cộng các hạng mục bạn chọn Nhẹ/Nặng nhân đơn giá P25–P75 theo thành phố; có hệ số năm xây / hẻm hẹp / tầng cao khi có.
-              Trần tỉ lệ khoảng tối đa khoảng 2,5 lần. “Chưa rõ” không cộng tiền nhưng làm giảm độ tin cậy.
+              Cộng các hạng mục bạn chọn Nhẹ/Nặng nhân đơn giá P25–P75 theo bảng {result.location.rateCityLabel}; có hệ số
+              năm xây / tiếp cận / tầng cao khi có. Không nhân hệ số theo quận. Trần tỉ lệ khoảng tối đa ~2,5 lần.
             </p>
             <a href={result.citationUrl} target="_blank" rel="noreferrer">
               Xem nguồn đơn giá tham khảo
