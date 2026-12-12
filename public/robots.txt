@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /huong-dan-checklist.html
+Disallow: /*?q=
+Disallow: /*&q=
+
+Sitemap: https://uoc-tinh-sua-nha.workers.dev/sitemap.xml

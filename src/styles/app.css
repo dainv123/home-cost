@@ -18,12 +18,21 @@
   --radius: 16px;
   --shadow: 0 8px 24px rgba(26, 23, 18, 0.07);
   --tap: 44px;
-  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
   color: var(--ink);
   background:
     radial-gradient(900px 480px at 8% -8%, #fff7e8 0%, transparent 60%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Prefer system metrics until webfonts arrive — stabilizes LCP */
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: local("Be Vietnam Pro");
 }
 
 * { box-sizing: border-box; }
@@ -81,6 +90,35 @@ a { color: var(--accent); }
 
 .lede { color: var(--muted); line-height: 1.55; margin: 0 0 18px; font-size: 1rem; }
 .muted { color: var(--muted); font-size: 0.94rem; line-height: 1.5; }
+
+.seo-block {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.seo-block h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.2rem;
+  margin: 12px 0 8px;
+  letter-spacing: -0.02em;
+}
+.seo-block h3 {
+  font-size: 1rem;
+  margin: 14px 0 6px;
+}
+.seo-block p,
+.seo-block li {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0 0 8px;
+}
+.seo-steps {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 6px;
+}
 .meta {
   font-size: 0.78rem;
   color: var(--muted);
